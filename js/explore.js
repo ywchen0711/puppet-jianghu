@@ -22,8 +22,9 @@ export class Explore {
   setNpcs(list) {
     // keep people off trees and walls: move each to the nearest open cell
     const taken = new Set();
+    for (const n of list) if (n._kept) taken.add(n.x + ',' + n.y);
     for (const n of list) {
-      if (n.obj) continue;
+      if (n.obj || n._kept) continue;
       let best = null;
       for (let r = 0; r < 6 && !best; r++) for (let dy = -r; dy <= r && !best; dy++) for (let dx = -r; dx <= r; dx++) {
         if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
@@ -33,7 +34,7 @@ export class Explore {
       if (best) { n.x = best[0]; n.y = best[1]; }
       taken.add(n.x + ',' + n.y);
     }
-    this.npcs = list.map((n) => ({ dir: 's', ...n, px: n.x * T + T / 2, py: n.y * T + T - 4, t: Math.random() * 3, hx: n.x, hy: n.y }));
+    this.npcs = list.map((n) => n._kept ? n : ({ dir: 's', ...n, px: n.x * T + T / 2, py: n.y * T + T - 4, t: Math.random() * 3, hx: n.x, hy: n.y }));
   }
   npcAt(x, y) { return this.npcs.find((n) => !n.gone && n.x === x && n.y === y); }
   solid(x, y, self) {

@@ -61,7 +61,8 @@ export const game = {
     const keep = new Map(ex.npcs.map((n) => [n.id, n]));
     const list = story.npcs(this, G.s.map).map((n) => {
       const o = keep.get(n.id);
-      return o && !n.reset ? { ...n, x: o.x, y: o.y, dir: o.dir } : n;
+      // someone already on the map keeps where they are, mid-step included, and their animation clock
+      return o && !n.reset ? { ...n, x: o.x, y: o.y, dir: o.dir, px: o.px, py: o.py, moving: o.moving, t: o.t, next: o.next, hx: o.hx, hy: o.hy, _kept: true } : n;
     });
     ex.setNpcs(list);
     preloadNpcs(ex.npcs);
