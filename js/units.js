@@ -13,6 +13,7 @@ const RANK = {
   t_yitiaolong: 'A', t_wudaosheng: 'A', t_qiandaohan: 'A', t_jinhuilian: 'A', t_wenguantian: 'A', t_guhuang: 'A',
   t_minghuang: 'A', t_linhuang: 'A', t_dihuang: 'A', t_guantianying: 'A', t_wuchijun: 'A', t_qianshaoyi: 'A',
   t_sancaigong: 'A', t_qiubayue: 'A', t_shendie: 'A', t_zaotianbi: 'A', t_dongfangguxing: 'A', t_haipailangzi: 'A',
+  p_longsu: 'S', p_jianzi: 'S', p_fojian: 'S', p_yiqi: 'S', p_yibu: 'S', p_mushao: 'A', o_siying: 'A', o_mukui: 'A',
   t_zangshenmi2: 'C', t_yihaohan2: 'B', t_alanduo: 'B', t_wuhu: 'B', hero: 'A', xianbo: 'B', duanxian: 'S',
 };
 const RANK_MUL = { S: 1.32, A: 1.14, B: 1.0, C: 0.84 };
@@ -24,7 +25,7 @@ const INNER = new Set(['qi', 'beam', 'rain', 'sound', 'aura']);
 const HEAL_WORDS = /佛|普照|明燈|保元|蓮|來復|歸真|聖衣|慈|千年參氣|碧血|銀河|花之神|造雲|純陽/;
 
 // fx -> skill template
-const FX = {
+export const FX = {
   slash: { shape: 'sweep', range: [1, 1], pow: 1.35, stat: 'atk', mp: 8, desc: '近身橫掃面前三格' },
   qi: { shape: 'single', range: [2, 4], pow: 1.4, stat: 'int', mp: 10, desc: '遠距氣勁擊中一人' },
   beam: { shape: 'line', range: [1, 1], len: 5, pow: 1.25, stat: 'int', mp: 14, desc: '直線貫穿五格' },

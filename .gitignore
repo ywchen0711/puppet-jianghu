@@ -2,3 +2,4 @@ raw/
 shots/
 node_modules/
 *.tmp
+tools/newobj2/

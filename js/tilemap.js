@@ -8,10 +8,10 @@ export const T = 32;
 // terrain per layout char
 const TER = {
   '.': 'grass', ',': 'road', '=': 'stone', '~': 'water', '^': 'high', '%': 'cursed', '_': 'wood', ' ': 'high',
-  T: 'grass', P: 'grass', B: 'grass', W: 'grass', R: 'grass', G: 'grass', L: 'stone', D: 'cursed', r: 'cursed', l: 'grass',
+  T: 'grass', P: 'grass', B: 'grass', W: 'grass', R: 'grass', G: 'grass', L: 'stone', D: 'cursed', r: 'cursed', l: 'grass', U: 'grass', M: 'grass',
 };
 // decor chars -> object
-const DECOR = { T: 'pine', P: 'peach', B: 'bamboo', W: 'willow', R: 'boulder', G: 'grave', L: 'lantern', D: 'deadtree', r: 'boulder', l: 'lantern' };
+const DECOR = { T: 'pine', P: 'peach', B: 'bamboo', W: 'willow', R: 'boulder', G: 'grave', L: 'lantern', D: 'deadtree', r: 'boulder', l: 'lantern', U: 'plum', M: 'maple' };
 
 // object footprints: w x h cells (anchor = bottom-centre cell), solid, layer
 export const OBJDEF = {
@@ -25,6 +25,10 @@ export const OBJDEF = {
   crates: { w: 2, h: 1 }, cart: { w: 2, h: 1 }, lion: { w: 1, h: 1 }, banner: { w: 1, h: 1 }, garden: { w: 3, h: 2 },
   flowerpot: { w: 1, h: 1 }, boat: { w: 2, h: 1, floor: true }, wall: { w: 1, h: 1 }, wallv: { w: 1, h: 1 }, wallve: { w: 1, h: 1 }, wallp: { w: 1, h: 1 }, wallw: { w: 1, h: 1 },
   fence: { w: 1, h: 1 }, rampart: { w: 1, h: 1 }, tower: { w: 1, h: 1 },
+  plum: { w: 1, h: 1 }, maple: { w: 1, h: 1 }, stonebridge: { w: 3, h: 2, floor: true, walk: true }, palace: { w: 5, h: 3 },
+  gate: { w: 3, h: 2, gap: 1 }, drumtower: { w: 3, h: 2, gap: 1 }, rock: { w: 1, h: 1 }, lotus: { w: 2, h: 1, floor: true },
+  tavern: { w: 4, h: 2 }, incense: { w: 1, h: 1 }, notice: { w: 1, h: 1 }, farmhouse: { w: 3, h: 2 }, laundry: { w: 2, h: 1 },
+  stonetable: { w: 2, h: 1 }, shrine: { w: 1, h: 1 }, moongate: { w: 4, h: 1, gap: 1 }, octpavilion: { w: 3, h: 2 },
 };
 
 // how each terrain is drawn: [tileset, role] where role is the corner letter for that terrain
@@ -146,6 +150,6 @@ export function drawObj(ctx, o, ox = 0, oy = 0) {
   const x = o.x * T + T / 2 + half + ox, y = (o.y + 1) * T + oy;
   const s = o.scale || 1;
   const w = im.width * s, h = im.height * s;
-  const yoff = (d && d.floor && o.o === 'bridge') ? (h / 2 - T / 2) : 0;
+  const yoff = (d && d.floor && o.o === 'bridge') ? (h / 2 - T / 2) : (d && d.walk && d.h > 1 ? h / 2 - d.h * T / 2 : 0);
   ctx.drawImage(im, Math.round(x - w / 2), Math.round(y - h + yoff + (o.dy || 0)), w, h);
 }

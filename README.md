@@ -28,6 +28,16 @@ Win back the six 戲魂鈴 in any order:
 | 武典鈴 | 北武林 | 歐陽上智 and 天殘武祖 |
 | 長城鈴 | 時空長城 (opens after four bells) | 魔空, then 山川之父 |
 
+Off the main road (the world map is twice as wide and tall as it was, with five more places):
+
+| Where | What |
+|---|---|
+| 萬象城 | a canal city: bookshop for martial-arts manuals, a dojo, 意琦行 in the tavern, and the magistrate's 傀儡失蹤案 |
+| 傀儡坊 | the missing people are here, with 木魁 and 絲影, two students of 斷弦人; 慕少艾 joins after |
+| 疏樓西風 | 疏樓龍宿 duels you, then joins |
+| 雲渡山 | 佛劍分說 duels you; 一步蓮華 follows him |
+| 豁然之境 | 劍子仙跡, mid-game of 棋 |
+
 With all six, 無相戲台 rises in the middle of the world map. After the ending you can keep exploring, recruiting and training;
 中嶽天皇 waits on 天宇山 for a last duel.
 
@@ -60,10 +70,14 @@ character's named moves come from the show and are learned as they level up; the
 | aura | raises attack and defence for three turns and heals a little |
 | aura with a healing name (佛、蓮、普照…) | heals allies in an area |
 
+**Martial-arts manuals (武學秘笈).** 18 manuals in three tiers: tier 1 sold in 渡口鎮, tier 2 in 萬象城's bookshop, tier 3
+given by masters or found. Use one from 道具 to teach it to anyone; each person holds three at most (learning a fourth asks
+which to forget). Learned arts appear under 武學 next to the person's own moves.
+
 **Recruiting.** People with a 「！」 over their heads can join. Some ask for money, some want a duel first, some only join
 once you have enough bells. Up to six fight; the rest wait in reserve and still earn half the experience. The 擂台 in 渡口鎮
 is for training and random challengers, some of whom will join. The 江湖人物誌 in the menu fills in as you meet or fight
-the 98 characters.
+the 104 characters.
 
 Saves go to the browser's local storage (three slots); the innkeeper in 渡口鎮 can open the save menu too.
 

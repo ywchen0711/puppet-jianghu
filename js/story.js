@@ -71,7 +71,7 @@ async function showNight(g) {
   F().pro_done = 1;
   await fade(true, 900);
   G.s.flags.pro_dark = 0;
-  await g.goto('dukou', 18, 18, 's');
+  await g.goto('dukou', ...spot('dukou', 'arrive'), 'n');
 }
 
 // ---------------------------------------------------------------- 渡口鎮 arrival
@@ -176,7 +176,7 @@ export function npcs(g, map) {
       await say('xianbo', '好，人都通知到了。{hero}，幫師父把鑼敲起來！');
       await showNight(g);
     } });
-    else add({ id: 'dx', key: 'duanxian', x: 15, y: 6, dir: 's' });
+    else add({ id: 'dx', key: 'duanxian', ...xy(spot('xipeng', 'dx')), dir: 's' });
     if (!f.pro_done) {
       add({ id: 'kid', key: 'v_kid', ...xy(spot('xipeng', 'kid')), wander: 2, talk: async () => { f.v1 = 1; await say('v_kid', '{hero}哥哥！今晚有黑白郎君嗎？我最喜歡他那一聲「哈哈哈」！'); await say('hero', '有沒有黑白郎君……要看師父的心情。'); } });
       add({ id: 'aunt', key: 'v_aunt', ...xy(spot('xipeng', 'aunt')), talk: async () => { f.v2 = 1; await say('v_aunt', '弦伯又要演啦？我年輕時候啊，每一齣都看。現在眼睛不好囉，坐前排就是了。'); item('herb', 1); } });
@@ -209,9 +209,9 @@ export function npcs(g, map) {
     add(recruitNpc('tan', 'p_tanwuyu', ...arr(spot('liuli', 'tan')), { cond: () => f.su1, notYet: ['素還真的客人？哼。'],
       lines: ['素還真看上的人？我倒要看看，你有幾分本事。', '贏得了我談無欲，我就陪你走這一趟——順便看素還真笑不出來的樣子。'], duel: { lv: 7, field: 'forest' }, after: ['……罷了，算你過關。素還真，這次是我先。'] }));
     add(talker('xu', 'p_suxuyuan', ...arr(spot('liuli', 'xu')), ['爹說，戲魂鈴是「看戲的人」的心。沒有人看，戲就會散。', '我還不太懂。等你拿齊六枚鈴，或許就懂了。']));
-    add(recruitNpc('jjsh', 'p_jianjunshierhen', 6, 16, { cond: () => bells() >= 2, notYet: ['（劍君十二恨在吟詩，不理會你）'],
+    add(recruitNpc('jjsh', 'p_jianjunshierhen', ...arr(spot('liuli', 'jjsh')), { cond: () => bells() >= 2, notYet: ['（劍君十二恨在吟詩，不理會你）'],
       lines: ['十二恨天下無敵——可惜，恨不能平。', '少年，你的劍有恨嗎？……沒有？那很好。我跟你走，看看無恨的劍能走多遠。'], ask: '請劍君同行。' }));
-    add(talker('zsmd', 'p_zhaoshimingdeng', 23, 7, ['一盞明燈，照的是世人回家的路。', '你也想回家吧？那就別熄了心裡那盞燈。']));
+    add(talker('zsmd', 'p_zhaoshimingdeng', 47, 12, ['一盞明燈，照的是世人回家的路。', '你也想回家吧？那就別熄了心裡那盞燈。']));
   }
   if (map === 'kuangren') {
     if (!f.hb_done) add({ id: 'hb', key: 'p_heibailangjun', ...xy(spot('kuangren', 'hb')), mark: '!', talk: hbTalk });
@@ -239,16 +239,16 @@ export function npcs(g, map) {
       lines: ['我是東方孤行。孤行慣了。', '……你身邊熱熱鬧鬧的，不知道是什麼滋味。讓我試試。'], ask: '一起熱鬧吧！' }));
     add(recruitNpc('ytl', 't_yitiaolong', ...arr(spot('tianyu', 'ytl')), { cond: () => f.yj4, notYet: ['（這裡本該站著一條龍。聽說他被陰界的人抓走了。）'],
       lines: ['大小通吃一條龍，多謝你在陰界救我一命。', '這條命，就跟著你走一段吧！'], ask: '歡迎！' }));
-    add(talker('xiuws', 't_xiuwanshi', 8, 12, ['長生學府之主修萬世。學問，是看不完的戲。']));
+    add(talker('xiuws', 't_xiuwanshi', 19, 21, ['長生學府之主修萬世。學問，是看不完的戲。']));
     add(recruitNpc('qdh', 't_qiandaohan', ...arr(spot('tianyu', 'qdh')), { cond: () => f.ty_done, notYet: ['道聖閉目養神，似乎還不打算理會你。'],
       lines: ['三聖之一，道聖千道寒。', '四象歸一，道法自然。你這一路若需要人斷後，貧道願往。'], ask: '有勞道聖。' }));
     add(recruitNpc('mh', 't_minghuang', ...arr(spot('tianyu', 'mh')), { dir: 'w', lines: ['西嶽數理命皇。梵天命盤算盡天下事，卻算不出你這個「戲外人」。', '讓命盤親自量一量你。'], duel: { lv: 12 }, after: ['命盤轉了三圈，停在你身上。……好，本皇隨你走。'] }));
     if (!f.cleared) add(talker('tianh', 't_tianhuang', ...arr(spot('tianyu', 'tianh')), ['中嶽天皇。人稱「不敗」。', '你若贏了斷弦人，再來找本皇一戰。'], { title: '五皇最強' }));
     else add(recruitNpc('tianh', 't_tianhuang', ...arr(spot('tianyu', 'tianh')), { dir: 'w', lines: ['斷弦人也敗在你手上了。', '那就來吧——讓本皇看看，「不敗」二字還保不保得住。'], duel: { lv: 30, off: 4, with: ['t_guhuang', 't_dihuang'] }, after: ['……不敗，今日敗了。痛快。本皇隨你遊歷雙界。'] }));
-    add(talker('guh', 't_guhuang', 5, 14, ['東嶽八世古皇。古皇朝的石磨，磨過多少英雄。']));
-    add(talker('linh', 't_linhuang', 27, 19, ['北嶽鱗皇孤獨毒。毒蛇門，是我創的。屠百節那小子，學得不像。']));
-    add(talker('dih', 't_dihuang', 9, 19, ['南嶽太陰地皇萬里疆。太陰門的掌力，靜如大地。']));
-    add(talker('lzz', 't_longzhizun', 20, 15, ['龍族之首，龍之尊。純陽之體，不懼陰邪。', '一條龍那小子若被陰界抓了，我龍族自會出手——不過既然你在，就交給你吧。'], { title: '三尊之一' }));
+    add(talker('guh', 't_guhuang', 45, 21, ['東嶽八世古皇。古皇朝的石磨，磨過多少英雄。']));
+    add(talker('linh', 't_linhuang', 40, 30, ['北嶽鱗皇孤獨毒。毒蛇門，是我創的。屠百節那小子，學得不像。']));
+    add(talker('dih', 't_dihuang', 20, 29, ['南嶽太陰地皇萬里疆。太陰門的掌力，靜如大地。']));
+    add(talker('lzz', 't_longzhizun', 38, 13, ['龍族之首，龍之尊。純陽之體，不懼陰邪。', '一條龍那小子若被陰界抓了，我龍族自會出手——不過既然你在，就交給你吧。'], { title: '三尊之一' }));
   }
   if (map === 'yinjie') {
     add(recruitNpc('lwx', 't_lianwuxing', ...arr(spot('yinjie', 'lwx')), { dir: 'w',
@@ -293,7 +293,7 @@ export function npcs(g, map) {
     // wandering black-string puppets
     if (f.ch1) {
       const pool = ['t_wuhu', 't_busichong', 't_yueyinfeng', 't_yuzhongxiao', 't_bazhuazhang', 't_moxie', 't_aisanqian', 't_yusanqian', 't_duzhoutoulu', 't_shamo', 'p_yetuling', 'p_fuzhongshou', 't_alanduo', 't_buxiangseng', 't_chuxiaoyu', 't_heimang', 't_lifanxingzhu', 't_sancaigong'];
-      const seeds = [[22, 30], [36, 20], [16, 18], [48, 30], [50, 12], [24, 10], [36, 34], [14, 28]];
+      const seeds = [[60, 40], [60, 66], [44, 56], [30, 46], [44, 74], [74, 52], [98, 44], [98, 62], [104, 16], [40, 26], [114, 68], [98, 80], [66, 32], [26, 66]];
       seeds.forEach(([x, y], i) => {
         if (f['wf' + i] && f['wf' + i] > Date.now() - 1000 * 90) return;
         const key = pool[(i * 7 + (G.s.wins || 0)) % pool.length];
@@ -306,9 +306,125 @@ export function npcs(g, map) {
       });
     }
   }
+  sideNpcs(g, map, add, f);
   // the people who join you along the way and wait in towns
   return L;
 }
+// ---------------------------------------------------------------- the wider world: new places, townsfolk
+const TOWNSFOLK = {
+  xipeng: [['v_granny', 'aunt2', 12, 26, ['今年的中秋月，特別圓。', '弦伯的戲，我看了一輩子囉。']], ['v_vendor', 'vend', 40, 25, ['燒番薯！熱騰騰的燒番薯！']]],
+  dukou: [['v_boatman', 'pier', 63, 28, ['渡船一趟五文錢，過了河就是東邊。', '最近河上常漂來斷掉的戲偶，怪得很。']], ['v_scholar', 'qjx', 18, 31, ['聽說萬象城的書肆，有不少失傳的武學秘笈。']],
+    ['v_maiden', 'kid', 22, 39, ['你是外地來的？渡口鎮的桂花糕最有名喔。']], ['v_guard', 'gate', 29, 43, ['入夜之後別亂走，最近不太平。']], ['v_ronin', 'sq', 36, 27, ['擂台上的一好漢？哼，總有一天我要打贏他。']]],
+  wanxiang: [['v_scholar', 'c1', 0, 0, ['萬象城有三條街、十二座橋，書肆在城西北。', '書中自有黃金屋，可我只想要一本《穿雲指》。']],
+    ['v_maiden', 'c2', 0, 0, ['那座大宅的主人是個富商，聽說跟疏樓西風有往來。']], ['v_vendor', 'c3', 0, 0, ['包子！菜包肉包，一個兩文！']],
+    ['v_granny', 'c4', 0, 0, ['我家老頭子出門買酒，回來就不會說話了……眼睛像戲偶一樣。'], 1], ['v_ronin', 'c5', 0, 0, ['城東武館收徒，館主說誰能撐過三輪就送秘笈。']],
+    ['v_monk', 'c6', 0, 0, ['阿彌陀佛。小僧從雲渡山下來化緣，佛劍師兄不太愛說話。']], ['v_boatman', 'c7', 0, 0, ['運河從北到南，船上什麼都載——除了傀儡。']],
+    ['v_maiden', 'c8', 0, 0, ['南邊的傀儡坊，晚上會傳出敲木頭的聲音。']], ['v_guard', 'guard1', 0, 0, ['萬象城到了。進城莫惹事。']], ['v_guard', 'guard2', 0, 0, ['最近夜裡加了巡邏，說是城裡有人失蹤。']]],
+  beiwulin: [['v_guard', 'g1', 24, 38, ['至尊殿重地，閒人勿近。']], ['v_guard', 'g2', 40, 38, ['……（侍衛目不斜視）']]],
+  shulou: [['v_maiden', 'steward', 0, 0, ['疏樓西風，華麗無雙。主人在內院賞珠，請。']], ['v_guard', 'c1', 0, 0, ['龍首說了，不華麗的人，不准進內院。'], 0], ['v_maiden', 'c2', 0, 0, ['主人的珠扇值十座城，但他說「錢不是重點，華麗才是」。']]],
+  yunlu: [['v_monk', 'monk1', 0, 0, ['施主請上香。雲渡山的鐘，一日敲一百零八下。']], ['v_monk', 'monk2', 0, 0, ['山路很長，一階一階走，心就靜了。']], ['v_granny', 'c1', 0, 0, ['我來替孫子求平安。聽說佛劍大師的佛牒能渡一切業。']]],
+  huoran: [['v_ronin', 'c1', 0, 0, ['我在這片竹林迷路三天了……原來劍子先生一直在下棋。']]],
+};
+function townsfolk(map, add) {
+  for (const [key, sp, x, y, ls, wander] of TOWNSFOLK[map] || []) {
+    const s = MAPS()[map].spots[sp];
+    const p = s && !(x || y) ? s : (x || y ? [x, y] : null);
+    if (!p) continue;
+    add({ id: 'tf_' + sp + key, key, x: p[0], y: p[1], dir: 's', wander: wander === 0 ? 0 : 2, talk: async () => { for (const l of ls) await say(key, l); } });
+  }
+}
+const BOOKS1 = ['bk_liuyun', 'bk_kaishan', 'bk_huifeng', 'bk_feihuang', 'bk_jinzhong', 'bk_huichun'];
+const BOOKS2 = ['bk_chuanyun', 'bk_tianluo', 'bk_shihou', 'bk_huanying', 'bk_boruo', 'bk_taiji'];
+
+function sideNpcs(g, map, add, f) {
+  townsfolk(map, add);
+  const sp = (n) => spot(map, n);
+  if (map === 'dukou') {
+    add(talker('bookd', 'v_scholar', ...arr(sp('board')).map((v, i) => v + (i ? 0 : -3)), [], { talk: async (g) => { await say('v_scholar', '賣書賣書！入門武學，一本四百五十兩，學了就會！'); await shop(g, BOOKS1); } }));
+  }
+  if (map === 'wanxiang') {
+    add({ id: 'magist', key: 'v_scholar', ...xy(sp('magist')), dir: 's', mark: (!f.wx1 || (f.kl_done && !f.wx_reward)) ? '!' : null, talk: wanxiangQuest });
+    add({ id: 'book', key: 'v_scholar', ...xy(sp('book')), dir: 's', talk: async (g) => { await say('v_scholar', '萬象書肆，天下武學盡在此。進階的秘笈，一本一千五百兩。'); await shop(g, [...BOOKS2, ...BOOKS1]); } });
+    add({ id: 'shopw', key: 'v_vendor', ...xy(sp('shopw')), dir: 's', talk: (g) => shop(g, ['herb', 'pill', 'qi', 'tea', 'revive']) });
+    add({ id: 'innw', key: 'v_keeper', ...xy(sp('inn')), dir: 's', talk: inn });
+    add(recruitNpc('mushao', 'p_mushao', ...arr(sp('mushao')), { cond: () => f.kl_done,
+      notYet: ['呼呼呼，老人家正在研究城裡那些「不會說話的人」。', '他們身上都纏著一種紫色的絲……源頭在城南的傀儡坊。小朋友，你敢去嗎？'],
+      lines: ['呼呼呼，絲影和木魁都被你收拾了？了不起。', '那些人身上的絲，老人家已經一根一根拔乾淨了。接下來……斷弦人是吧？算我一份。'], ask: '藥師，同行吧！', after: ['呼呼呼，走囉。記得幫老人家帶菸草。'] }));
+    add(recruitNpc('yiqi', 'p_yiqi', ...arr(sp('yiqi')), { dir: 'e', lines: ['……', '你的劍，太吵了。拔出來，讓我聽聽它還能不能安靜。'], duel: { lv: 17, off: 2 },
+      ask: '請劍宿指教！', lose: '心不靜，劍就不準。', after: ['……不錯。這一劍，送你。', '（意琦行隨手寫下一套劍訣）'] }));
+    if (has('p_yiqi') && !f.gift_yiqi) { f.gift_yiqi = 1; item('bk_fenghou'); }
+    add({ id: 'arts', key: 'v_ronin', ...xy(sp('arts')), dir: 'n', talk: async (g) => {
+      await say('v_ronin', '萬象武館！撐過三輪對練，送你一本秘笈；之後每來一次都能練功。');
+      const c = await choose(['下場對練', '算了']);
+      if (c !== 0) return;
+      const lv = avgLevel();
+      const pool = ['t_wuhu', 't_busichong', 't_yueyinfeng', 't_yuzhongxiao', 't_bazhuazhang', 't_moxie', 't_sancaigong'];
+      const r = await g.fight({ enemies: [0, 1, 2].map((i) => E(pool[(i + (f.dojo || 0)) % pool.length], lv + (i === 0 ? 1 : 0))), canLose: true, field: 'town', goldMul: 0.5 });
+      if (r !== 'win') { await say('v_ronin', '再練練！'); return; }
+      f.dojo = (f.dojo || 0) + 1;
+      if (f.dojo === 3) { await say('v_ronin', '三輪都撐過了！館主的話算話。'); item('bk_taiji'); }
+      else await say('v_ronin', `好身手！（已勝 ${f.dojo} 輪）`);
+    } });
+    add(talker('boatman', 'v_boatman', ...arr(sp('boatman')), ['運河通到城外的大河。客倌要搭船？今天水太急，不開船。']));
+  }
+  if (map === 'kuilei') {
+    if (!f.kl1) add(foe('kl1', 'kuilei', 'f1', 't_wuhu', async (g) => g.fight({ enemies: [P('t_wuhu', lvAt(12)), P('t_moxie', lvAt(12)), P('t_busichong', lvAt(11)), P('t_yueyinfeng', lvAt(11))], field: 'cursed' }), '（幾具傀儡同時轉過頭來，眼眶裡是紫色的光）'));
+    if (!f.kl2) add(foe('kl2', 'kuilei', 'f2', 't_bazhuazhang', async (g) => g.fight({ enemies: [P('t_bazhuazhang', lvAt(13)), P('t_yuzhongxiao', lvAt(12)), P('t_alanduo', lvAt(12))], field: 'cursed' }), '（傀儡的關節喀喀作響）'));
+    if (!f.kl_mk) add(foe('kl_mk', 'kuilei', 'boss', 'o_mukui', async (g) => g.fight({ enemies: [E('o_mukui', lvAt(15, 2), { boss: true, hpMul: 1.6 }), P('t_wuhu', lvAt(13)), P('t_wuhu', lvAt(13))], field: 'cursed' }), '……木魁，守門。主人說，進來的，都做成傀儡。'));
+    else if (!f.kl_done) add({ id: 'sy', key: 'o_siying', ...xy(sp('boss2')), dir: 's', mark: '!', talk: siyingBoss });
+    add(chest('kl_a', ...arr(sp('chest')), async () => { item('bk_mingwang'); item('pill', 2); }));
+  }
+  if (map === 'shulou') {
+    add(recruitNpc('longsu', 'p_longsu', ...arr(sp('longsu')), { lines: ['哈。又有人闖進疏樓西風。', '吾是疏樓龍宿。你的劍招不夠華麗，但眼神倒有幾分意思。', '接得下吾三招，吾便陪你走這一趟——順便看看那斷弦人有多不華麗。'],
+      duel: { lv: 18, off: 2, field: 'temple' }, ask: '請龍首賜教！', lose: '不夠華麗。再來。', after: ['哈。好，吾便與你同行。', '這本《九霄雷動》，拿去，別弄髒了。'] }));
+    if (has('p_longsu') && !f.gift_longsu) { f.gift_longsu = 1; item('bk_jiuxiao'); }
+  }
+  if (map === 'yunlu') {
+    add(recruitNpc('fojian', 'p_fojian', ...arr(sp('fojian')), { lines: ['……', '你身上纏著業。不是你的業，是那些斷了弦的戲偶的業。', '佛牒渡業。你若撐得住，佛劍便隨你走一程。'],
+      duel: { lv: 17, off: 2, field: 'temple' }, ask: '請大師賜教！', lose: '心未定。', after: ['……走吧。', '（佛劍分說取出一卷經文交給你）'] }));
+    if (has('p_fojian') && !f.gift_fojian) { f.gift_fojian = 1; item('bk_wanfo'); }
+    add(recruitNpc('yibu', 'p_yibu', ...arr(sp('yibu')), { cond: () => has('p_fojian'), notYet: ['阿彌陀佛。施主先去見佛劍吧，他在等一個能讓他開口的人。'],
+      lines: ['佛劍願意隨你走，那吾也該下山了。', '眾生皆苦，戲偶亦然。讓吾為你們療傷吧。'], ask: '多謝聖者！', after: ['（一步蓮華將一卷《般若心經》交給你）'] }));
+    if (has('p_yibu') && !f.gift_yibu) { f.gift_yibu = 1; item('bk_boruo'); }
+  }
+  if (map === 'huoran') {
+    add(recruitNpc('jianzi', 'p_jianzi', ...arr(sp('jianzi')), { dir: 'w', lines: ['哎呀，有客人。正好這盤棋下不下去了。', '吾是劍子仙跡。你來找吾……是為了斷弦人吧？那就以劍代棋，下一盤。'],
+      duel: { lv: 15, off: 1, field: 'forest' }, ask: '請劍子前輩指教！', lose: '哈，這步棋走急了。', after: ['好棋。吾陪你走。龍宿那傢伙若知道了，大概會很不高興。', '這套《幻影步》，你拿去練。'] }));
+    if (has('p_jianzi') && !f.gift_jianzi) { f.gift_jianzi = 1; item('bk_huanying'); }
+  }
+}
+
+async function wanxiangQuest(g) {
+  const f = F();
+  if (!f.wx1) {
+    await say('v_scholar', '你是江湖人？太好了，萬象城需要幫手。', { title: '府衙師爺' });
+    await say('v_scholar', '這個月城裡失蹤了十七個人。回來的那幾個，都像戲偶一樣，只會點頭、不會說話。');
+    await say('v_scholar', '有人看見他們被一個戴半張面具的女人帶往城南的「傀儡坊」。府衙的捕快進去，一個也沒出來。');
+    await say('hero', '戲偶……又是斷弦人的手筆嗎？我去看看。');
+    f.wx1 = 1; G.s.flags.show_kuilei = 1;
+    await narr('（世界地圖東南方的「傀儡坊」可以進入了）');
+  } else if (f.kl_done && !f.wx_reward) {
+    f.wx_reward = 1;
+    await say('v_scholar', '失蹤的人都回來了！慕先生說，他們身上的絲線已經拔除乾淨。', { title: '府衙師爺' });
+    await say('v_scholar', '府尊吩咐，這些謝禮請你一定收下。');
+    gold(1500); item('bk_shihou');
+  } else await say('v_scholar', f.kl_done ? '萬象城欠你一份人情。' : '傀儡坊在城南，過了河就是。千萬小心。', { title: '府衙師爺' });
+}
+
+async function siyingBoss(g) {
+  const f = F();
+  await say('o_siying', '木魁也倒了？呵……師父說得對，戲棚村的小戲童，比想像中難纏。', { title: '傀儡坊主' });
+  await say('hero', '你把那些人怎麼了！');
+  await say('o_siying', '我給他們穿了線。有線的人，就不會再迷惘，不會再痛——就像戲台上的偶。');
+  await say('o_siying', '你也來當我的偶吧。');
+  const r = await g.fight({ enemies: [E('o_siying', lvAt(16, 2), { boss: true, hpMul: 1.8 }), P('p_yetuling', lvAt(14)), P('t_moxie', lvAt(14))], field: 'cursed' });
+  if (r !== 'win') return;
+  await say('o_siying', '……線……斷了……師父，對不起……');
+  await narr('絲影化作一團糾結的紫線，散落在地上。被操縱的人們，一個接一個醒了過來。');
+  f.kl_done = 1;
+  item('bk_qiansi');
+}
+
 const xy = (s) => ({ x: s[0], y: s[1] });
 const arr = (s) => [s[0], s[1]];
 function foe(flag, map, sp, key, fight, line) {
@@ -600,6 +716,11 @@ export async function onEnter(g, map) {
   if (map === 'yinjie' && !f.yj_in) { f.yj_in = 1; await narr('陰界幽谷。陰風從地縫裡吹上來，四處是墳頭與黑霧。'); }
   if (map === 'moyu' && !f.my_in) { f.my_in = 1; await narr('魔域。枯樹像伸向天空的手，地面裂縫透著紅光。'); }
   if (map === 'changcheng' && !f.cc_in) { f.cc_in = 1; await narr('時空長城。城牆黑得看不見盡頭，城樓上飄著長城的戰旗。'); }
+  if (map === 'wanxiang' && !f.wan_in) { f.wan_in = 1; await narr('萬象城。運河穿城而過，十二座石橋，街上人聲鼎沸——卻有不少人眼神空洞。'); }
+  if (map === 'shulou' && !f.sl_in) { f.sl_in = 1; await narr('疏樓西風。連門口的石獅都鑲著珍珠。'); }
+  if (map === 'yunlu' && !f.yl_in) { f.yl_in = 1; await narr('雲渡山。石階一路通進雲裡，山頂傳來鐘聲。'); }
+  if (map === 'huoran' && !f.hr_in) { f.hr_in = 1; await narr('豁然之境。竹林深處，傳來落子的聲音。'); }
+  if (map === 'kuilei' && !f.kl_in) { f.kl_in = 1; await narr('傀儡坊。滿地斷線，空氣裡有木屑和血的味道。'); }
   if (map === 'wuxiang' && !f.wx_in) { f.wx_in = 1; await narr('無相戲台。台上沒有燈，只有千萬條垂下來的黑色絲線，在風中輕輕擺動。'); }
 }
 export async function onStep(g, map, x, y) {}
@@ -608,6 +729,7 @@ export function canEnter(g, id) {
   if (!f.ch1 && id !== 'xipeng' && id !== 'dukou') return '（先去渡口鎮看看吧。）';
   if (id === 'changcheng' && !f.cc_open) return '時空長城的城門緊閉，城牆高得望不見頂。（需要四枚戲魂鈴）';
   if (id === 'xipeng' && f.pro_done && !f.cleared) return '戲棚村的方向，只剩下一片白霧。現在回不去。';
+  if (id === 'kuilei' && !f.wx1) return '一座荒廢的作坊，門上纏滿了紫色的線。（萬象城的人或許知道些什麼）';
   return true;
 }
 export function musicFor(map) {
@@ -629,5 +751,10 @@ export function objectives(g) {
   if (!f.bw_done) out.push('北方「北武林」：擊敗歐陽上智與天殘武祖，奪回武典鈴。');
   if (!f.cc_done) out.push(f.cc_open ? '東北「時空長城」：城門已開，奪回長城鈴。' : '東北「時空長城」：集滿四枚鈴，城門才會打開。');
   if (f.su1 && bells() >= 3 && !has('p_suhuanzhen')) out.push('琉璃仙境：素還真願意同行了。');
+  if (!f.wx1) out.push('（支線）東邊的「萬象城」似乎出了怪事。');
+  else if (!f.kl_done) out.push('（支線）萬象城南的「傀儡坊」：救出失蹤的人。');
+  else if (!f.wx_reward) out.push('（支線）回萬象城府衙覆命。');
+  const masters = [['p_jianzi', '豁然之境・劍子仙跡'], ['p_longsu', '疏樓西風・疏樓龍宿'], ['p_fojian', '雲渡山・佛劍分說'], ['p_yiqi', '萬象城酒肆・意琦行']].filter(([k]) => !has(k));
+  if (masters.length) out.push('（支線）拜訪高人：' + masters.map((m) => m[1]).join('、'));
   return out;
 }

@@ -9,13 +9,16 @@
 - **天宇布袋戲** — the characters, their names, titles, looks and the names of their moves belong to **天宇布袋戲**, created
   and voiced by **黃文耀**. The 天宇 sprites come from the fan roster [天宇點將錄・像素譜](https://ywchen0711.github.io/tianyu-roster/).
   Moves the show does not record are marked 自擬 in that roster.
-- The story, the hero 阿弦, 弦伯, 斷弦人 and the villagers are original to this game.
+- 疏樓龍宿, 劍子仙跡, 佛劍分說, 慕少艾, 意琦行 and 一步蓮華 (霹靂) were drawn for this game from their looks in the show;
+  the names of their moves here are this game's own (自擬).
+- The 18 martial-arts manuals (流雲劍法, 九霄雷動, 牽絲戲法…) are invented for this game (自擬).
+- The story, the hero 阿弦, 弦伯, 斷弦人, 絲影, 木魁 and the townsfolk are original to this game.
 
 ## Art
 
 Every sprite, tile and building was generated with [PixelLab](https://pixellab.ai) from text descriptions: the characters
-(the two rosters above plus the hero, 弦伯, 斷弦人 and three villagers), six Wang terrain tilesets (river, road, flagstones,
-forest highlands, cursed ground, wooden floor) and 44 map objects (the puppet stage, houses, shops, inn, teahouse, forge, temple, pagoda, gates,
+(the two rosters above plus the six 霹靂 masters, the hero, 弦伯, 斷弦人, 絲影, 木魁 and eleven townsfolk), six Wang terrain tilesets (river, road, flagstones,
+forest highlands, cursed ground, wooden floor) and 57 map objects (the puppet stage, houses, shops, inn, teahouse, tavern, forge, palace, drum tower, temple, pagoda, gates, moon gate, stone bridges,
 courtyard walls, fences, boats, trees, props; the wall pieces were cut from a generated wall and tidied by hand). None of it is official art.
 
 ## Music

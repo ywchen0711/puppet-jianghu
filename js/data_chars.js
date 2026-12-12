@@ -9433,5 +9433,1253 @@ export const CHARS = {
 },
 "dirs": 3
 }
+},
+"p_longsu": {
+"name": "疏樓龍宿",
+"title": "儒門龍首・三教頂峰",
+"world": "霹靂",
+"faction": "三教頂峰",
+"fid": "sanjiao",
+"look": "紫髮金冠，紫金華服綴滿珍珠，手持珠扇，雍容華貴。",
+"about": "儒門天下之主，與劍子仙跡、佛劍分說並稱三教頂峰。招式名為本作自擬。",
+"weapon": "",
+"attack": "珠扇揮",
+"moves": [
+{
+"k": "m1",
+"name": "紫龍出岫",
+"fx": "beam",
+"color": "#c080ff"
+},
+{
+"k": "m2",
+"name": "珠璣漫天",
+"fx": "rain",
+"color": "#ffe8a0"
+},
+{
+"k": "m3",
+"name": "儒門天下・龍首威",
+"fx": "burst",
+"color": "#a040ff"
+}
+],
+"original": false,
+"sheet": {
+"src": "pili",
+"cell": 72,
+"foot": 54,
+"anims": {
+"idle_s": {
+"row": 0,
+"frames": 4,
+"fps": 6
+},
+"idle_e": {
+"row": 1,
+"frames": 4,
+"fps": 6
+},
+"idle_n": {
+"row": 2,
+"frames": 4,
+"fps": 6
+},
+"walk_s": {
+"row": 3,
+"frames": 8,
+"fps": 10
+},
+"walk_e": {
+"row": 4,
+"frames": 8,
+"fps": 10
+},
+"walk_n": {
+"row": 5,
+"frames": 8,
+"fps": 10
+},
+"attack": {
+"row": 6,
+"frames": 9,
+"fps": 14
+},
+"m1": {
+"row": 7,
+"frames": 9,
+"fps": 11
+},
+"m2": {
+"row": 8,
+"frames": 9,
+"fps": 11
+},
+"m3": {
+"row": 9,
+"frames": 9,
+"fps": 11
+},
+"guard": {
+"row": 10,
+"frames": 9,
+"fps": 12
+},
+"hurt": {
+"row": 11,
+"frames": 9,
+"fps": 12
+},
+"death": {
+"row": 12,
+"frames": 9,
+"fps": 9
+}
+},
+"dirs": 3
+}
+},
+"p_jianzi": {
+"name": "劍子仙跡",
+"title": "道門劍仙・三教頂峰",
+"world": "霹靂",
+"faction": "三教頂峰",
+"fid": "sanjiao",
+"look": "銀白長髮，白色道袍綴淡藍，背負古劍，手執拂塵。",
+"about": "道門代表，居豁然之境，與龍宿是多年好友兼宿敵。招式名為本作自擬。",
+"weapon": "",
+"attack": "拂塵掃",
+"moves": [
+{
+"k": "m1",
+"name": "古塵・一劍出",
+"fx": "beam",
+"color": "#d0f0ff"
+},
+{
+"k": "m2",
+"name": "道法自然",
+"fx": "aura",
+"color": "#e0ffe8"
+},
+{
+"k": "m3",
+"name": "仙跡・萬劍歸宗",
+"fx": "rain",
+"color": "#a8e0ff"
+}
+],
+"original": false,
+"sheet": {
+"src": "pili",
+"cell": 72,
+"foot": 58,
+"anims": {
+"idle_s": {
+"row": 0,
+"frames": 4,
+"fps": 6
+},
+"idle_e": {
+"row": 1,
+"frames": 4,
+"fps": 6
+},
+"idle_n": {
+"row": 2,
+"frames": 4,
+"fps": 6
+},
+"walk_s": {
+"row": 3,
+"frames": 8,
+"fps": 10
+},
+"walk_e": {
+"row": 4,
+"frames": 8,
+"fps": 10
+},
+"walk_n": {
+"row": 5,
+"frames": 8,
+"fps": 10
+},
+"attack": {
+"row": 6,
+"frames": 9,
+"fps": 14
+},
+"m1": {
+"row": 7,
+"frames": 9,
+"fps": 11
+},
+"m2": {
+"row": 8,
+"frames": 9,
+"fps": 11
+},
+"m3": {
+"row": 9,
+"frames": 9,
+"fps": 11
+},
+"guard": {
+"row": 10,
+"frames": 9,
+"fps": 12
+},
+"hurt": {
+"row": 11,
+"frames": 9,
+"fps": 12
+},
+"death": {
+"row": 12,
+"frames": 9,
+"fps": 9
+}
+},
+"dirs": 3
+}
+},
+"p_fojian": {
+"name": "佛劍分說",
+"title": "佛門劍者・三教頂峰",
+"world": "霹靂",
+"faction": "三教頂峰",
+"fid": "sanjiao",
+"look": "黑色長髮配金色佛箍，紅金袈裟，背負巨大的金色佛牒。",
+"about": "佛門代表，以佛牒渡化罪業，嚴峻寡言。招式名為本作自擬。",
+"weapon": "",
+"attack": "佛牒擊",
+"moves": [
+{
+"k": "m1",
+"name": "佛牒斷業",
+"fx": "slash",
+"color": "#ffd060"
+},
+{
+"k": "m2",
+"name": "金剛伏魔",
+"fx": "burst",
+"color": "#ffb040"
+},
+{
+"k": "m3",
+"name": "業途靈渡",
+"fx": "beam",
+"color": "#fff0a0"
+}
+],
+"original": false,
+"sheet": {
+"src": "pili",
+"cell": 72,
+"foot": 54,
+"anims": {
+"idle_s": {
+"row": 0,
+"frames": 4,
+"fps": 6
+},
+"idle_e": {
+"row": 1,
+"frames": 4,
+"fps": 6
+},
+"idle_n": {
+"row": 2,
+"frames": 4,
+"fps": 6
+},
+"walk_s": {
+"row": 3,
+"frames": 8,
+"fps": 10
+},
+"walk_e": {
+"row": 4,
+"frames": 8,
+"fps": 10
+},
+"walk_n": {
+"row": 5,
+"frames": 8,
+"fps": 10
+},
+"attack": {
+"row": 6,
+"frames": 9,
+"fps": 14
+},
+"m1": {
+"row": 7,
+"frames": 9,
+"fps": 11
+},
+"m2": {
+"row": 8,
+"frames": 9,
+"fps": 11
+},
+"m3": {
+"row": 9,
+"frames": 9,
+"fps": 11
+},
+"guard": {
+"row": 10,
+"frames": 9,
+"fps": 12
+},
+"hurt": {
+"row": 11,
+"frames": 9,
+"fps": 12
+},
+"death": {
+"row": 12,
+"frames": 9,
+"fps": 9
+}
+},
+"dirs": 3
+}
+},
+"p_mushao": {
+"name": "慕少艾",
+"title": "藥師",
+"world": "霹靂",
+"faction": "藥師",
+"fid": "sanjiao",
+"look": "蓬鬆白髮，淡綠與淡紫的醫者長衫，手持細長水煙管，腰掛藥葫蘆。",
+"about": "人稱「藥師」，醫術高明，愛抽水煙，口頭禪「呼呼呼」。招式名為本作自擬。",
+"weapon": "",
+"attack": "煙管點",
+"moves": [
+{
+"k": "m1",
+"name": "煙管點穴",
+"fx": "qi",
+"color": "#c0ffd0"
+},
+{
+"k": "m2",
+"name": "妙手回春",
+"fx": "aura",
+"color": "#90ff90"
+},
+{
+"k": "m3",
+"name": "呼呼呼・醉煙陣",
+"fx": "sound",
+"color": "#d0c0ff"
+}
+],
+"original": false,
+"sheet": {
+"src": "pili",
+"cell": 72,
+"foot": 56,
+"anims": {
+"idle_s": {
+"row": 0,
+"frames": 4,
+"fps": 6
+},
+"idle_e": {
+"row": 1,
+"frames": 4,
+"fps": 6
+},
+"idle_n": {
+"row": 2,
+"frames": 4,
+"fps": 6
+},
+"walk_s": {
+"row": 3,
+"frames": 8,
+"fps": 10
+},
+"walk_e": {
+"row": 4,
+"frames": 8,
+"fps": 10
+},
+"walk_n": {
+"row": 5,
+"frames": 8,
+"fps": 10
+},
+"attack": {
+"row": 6,
+"frames": 9,
+"fps": 14
+},
+"m1": {
+"row": 7,
+"frames": 9,
+"fps": 11
+},
+"m2": {
+"row": 8,
+"frames": 9,
+"fps": 11
+},
+"m3": {
+"row": 9,
+"frames": 9,
+"fps": 11
+},
+"guard": {
+"row": 10,
+"frames": 9,
+"fps": 12
+},
+"hurt": {
+"row": 11,
+"frames": 9,
+"fps": 12
+},
+"death": {
+"row": 12,
+"frames": 9,
+"fps": 9
+}
+},
+"dirs": 3
+}
+},
+"p_yiqi": {
+"name": "意琦行",
+"title": "絕代劍宿",
+"world": "霹靂",
+"faction": "劍宿",
+"fid": "sanjiao",
+"look": "白髮銀冠，一身純白鑲金長袍與白披風，手持細長銀劍。",
+"about": "人稱絕代劍宿，劍法孤高，傲視群倫。招式名為本作自擬。",
+"weapon": "",
+"attack": "劍光",
+"moves": [
+{
+"k": "m1",
+"name": "澡雪・寒光",
+"fx": "beam",
+"color": "#e8f8ff"
+},
+{
+"k": "m2",
+"name": "劍宿・九天",
+"fx": "clone",
+"color": "#c8e8ff"
+},
+{
+"k": "m3",
+"name": "絕代・劍雨",
+"fx": "rain",
+"color": "#ffffff"
+}
+],
+"original": false,
+"sheet": {
+"src": "pili",
+"cell": 64,
+"foot": 49,
+"anims": {
+"idle_s": {
+"row": 0,
+"frames": 4,
+"fps": 6
+},
+"idle_e": {
+"row": 1,
+"frames": 4,
+"fps": 6
+},
+"idle_n": {
+"row": 2,
+"frames": 4,
+"fps": 6
+},
+"walk_s": {
+"row": 3,
+"frames": 8,
+"fps": 10
+},
+"walk_e": {
+"row": 4,
+"frames": 8,
+"fps": 10
+},
+"walk_n": {
+"row": 5,
+"frames": 8,
+"fps": 10
+},
+"attack": {
+"row": 6,
+"frames": 9,
+"fps": 14
+},
+"m1": {
+"row": 7,
+"frames": 9,
+"fps": 11
+},
+"m2": {
+"row": 8,
+"frames": 9,
+"fps": 11
+},
+"m3": {
+"row": 9,
+"frames": 9,
+"fps": 11
+},
+"guard": {
+"row": 10,
+"frames": 9,
+"fps": 12
+},
+"hurt": {
+"row": 11,
+"frames": 9,
+"fps": 12
+},
+"death": {
+"row": 12,
+"frames": 9,
+"fps": 9
+}
+},
+"dirs": 3
+}
+},
+"p_yibu": {
+"name": "一步蓮華",
+"title": "佛門聖者",
+"world": "霹靂",
+"faction": "佛門",
+"fid": "sanjiao",
+"look": "極長白髮，金蓮冠，白金僧袍披淡金袈裟，手持念珠。",
+"about": "佛門聖者，慈悲為懷。招式名為本作自擬。",
+"weapon": "",
+"attack": "念珠拂",
+"moves": [
+{
+"k": "m1",
+"name": "蓮華明光",
+"fx": "qi",
+"color": "#fff0c0"
+},
+{
+"k": "m2",
+"name": "大悲咒",
+"fx": "aura",
+"color": "#ffe8a0"
+},
+{
+"k": "m3",
+"name": "佛光普照・萬法歸一",
+"fx": "burst",
+"color": "#ffd860"
+}
+],
+"original": false,
+"sheet": {
+"src": "pili",
+"cell": 72,
+"foot": 55,
+"anims": {
+"idle_s": {
+"row": 0,
+"frames": 4,
+"fps": 6
+},
+"idle_e": {
+"row": 1,
+"frames": 4,
+"fps": 6
+},
+"idle_n": {
+"row": 2,
+"frames": 4,
+"fps": 6
+},
+"walk_s": {
+"row": 3,
+"frames": 8,
+"fps": 10
+},
+"walk_e": {
+"row": 4,
+"frames": 8,
+"fps": 10
+},
+"walk_n": {
+"row": 5,
+"frames": 8,
+"fps": 10
+},
+"attack": {
+"row": 6,
+"frames": 9,
+"fps": 14
+},
+"m1": {
+"row": 7,
+"frames": 9,
+"fps": 11
+},
+"m2": {
+"row": 8,
+"frames": 9,
+"fps": 11
+},
+"m3": {
+"row": 9,
+"frames": 9,
+"fps": 11
+},
+"guard": {
+"row": 10,
+"frames": 9,
+"fps": 12
+},
+"hurt": {
+"row": 11,
+"frames": 9,
+"fps": 12
+},
+"death": {
+"row": 12,
+"frames": 9,
+"fps": 9
+}
+},
+"dirs": 3
+}
+},
+"o_siying": {
+"name": "絲影",
+"title": "傀儡坊主",
+"world": "雙界",
+"faction": "幕後",
+"fid": "orig",
+"look": "半張黑漆面具，雙長辮，紫黑緊身衣，指間纏著發光的紫色絲線，雙短刀。",
+"about": "斷弦人的弟子，把活人做成傀儡。",
+"weapon": "",
+"attack": "絲刃",
+"moves": [
+{
+"k": "m1",
+"name": "千絲刺",
+"fx": "clone",
+"color": "#c080ff"
+},
+{
+"k": "m2",
+"name": "縛影",
+"fx": "sound",
+"color": "#9060d0"
+},
+{
+"k": "m3",
+"name": "斷魂絲",
+"fx": "beam",
+"color": "#e0a0ff"
+}
+],
+"original": true,
+"sheet": {
+"src": "pili",
+"cell": 72,
+"foot": 57,
+"anims": {
+"idle_s": {
+"row": 0,
+"frames": 4,
+"fps": 6
+},
+"idle_e": {
+"row": 1,
+"frames": 4,
+"fps": 6
+},
+"idle_n": {
+"row": 2,
+"frames": 4,
+"fps": 6
+},
+"walk_s": {
+"row": 3,
+"frames": 8,
+"fps": 10
+},
+"walk_e": {
+"row": 4,
+"frames": 8,
+"fps": 10
+},
+"walk_n": {
+"row": 5,
+"frames": 8,
+"fps": 10
+},
+"attack": {
+"row": 6,
+"frames": 9,
+"fps": 14
+},
+"m1": {
+"row": 7,
+"frames": 9,
+"fps": 11
+},
+"m2": {
+"row": 8,
+"frames": 9,
+"fps": 11
+},
+"m3": {
+"row": 9,
+"frames": 9,
+"fps": 11
+},
+"guard": {
+"row": 10,
+"frames": 9,
+"fps": 12
+},
+"hurt": {
+"row": 11,
+"frames": 9,
+"fps": 12
+},
+"death": {
+"row": 12,
+"frames": 9,
+"fps": 9
+}
+},
+"dirs": 3
+}
+},
+"o_mukui": {
+"name": "木魁",
+"title": "傀儡將軍",
+"world": "雙界",
+"faction": "幕後",
+"fid": "orig",
+"look": "關節外露的巨大木傀儡，裂開的紅黑臉譜，鐵甲與巨大鐵錘，肩上拖著黑線。",
+"about": "絲影最得意的作品。",
+"weapon": "",
+"attack": "鐵錘砸",
+"moves": [
+{
+"k": "m1",
+"name": "碎地錘",
+"fx": "burst",
+"color": "#ff9050"
+},
+{
+"k": "m2",
+"name": "傀儡怒",
+"fx": "aura",
+"color": "#ff4040"
+},
+{
+"k": "m3",
+"name": "崩天錘",
+"fx": "burst",
+"color": "#ffb060"
+}
+],
+"original": true,
+"sheet": {
+"src": "pili",
+"cell": 72,
+"foot": 57,
+"anims": {
+"idle_s": {
+"row": 0,
+"frames": 4,
+"fps": 6
+},
+"idle_e": {
+"row": 1,
+"frames": 4,
+"fps": 6
+},
+"idle_n": {
+"row": 2,
+"frames": 4,
+"fps": 6
+},
+"walk_s": {
+"row": 3,
+"frames": 8,
+"fps": 10
+},
+"walk_e": {
+"row": 4,
+"frames": 8,
+"fps": 10
+},
+"walk_n": {
+"row": 5,
+"frames": 8,
+"fps": 10
+},
+"attack": {
+"row": 6,
+"frames": 9,
+"fps": 14
+},
+"m1": {
+"row": 7,
+"frames": 9,
+"fps": 11
+},
+"m2": {
+"row": 8,
+"frames": 9,
+"fps": 11
+},
+"m3": {
+"row": 9,
+"frames": 9,
+"fps": 11
+},
+"guard": {
+"row": 10,
+"frames": 9,
+"fps": 12
+},
+"hurt": {
+"row": 11,
+"frames": 9,
+"fps": 12
+},
+"death": {
+"row": 12,
+"frames": 9,
+"fps": 9
+}
+},
+"dirs": 3
+}
+},
+"v_scholar": {
+"name": "書生",
+"title": "",
+"world": "",
+"faction": "",
+"fid": "orig",
+"look": "",
+"about": "",
+"weapon": "",
+"attack": "",
+"moves": [],
+"original": true,
+"sheet": {
+"src": "pili",
+"cell": 48,
+"foot": 46,
+"anims": {
+"idle_s": {
+"row": 0,
+"frames": 1,
+"fps": 6
+},
+"idle_e": {
+"row": 1,
+"frames": 1,
+"fps": 6
+},
+"idle_n": {
+"row": 2,
+"frames": 1,
+"fps": 6
+},
+"walk_s": {
+"row": 3,
+"frames": 1,
+"fps": 10
+},
+"walk_e": {
+"row": 4,
+"frames": 1,
+"fps": 10
+},
+"walk_n": {
+"row": 5,
+"frames": 1,
+"fps": 10
+}
+},
+"dirs": 3
+}
+},
+"v_granny": {
+"name": "老婆婆",
+"title": "",
+"world": "",
+"faction": "",
+"fid": "orig",
+"look": "",
+"about": "",
+"weapon": "",
+"attack": "",
+"moves": [],
+"original": true,
+"sheet": {
+"src": "pili",
+"cell": 48,
+"foot": 46,
+"anims": {
+"idle_s": {
+"row": 0,
+"frames": 1,
+"fps": 6
+},
+"idle_e": {
+"row": 1,
+"frames": 1,
+"fps": 6
+},
+"idle_n": {
+"row": 2,
+"frames": 1,
+"fps": 6
+},
+"walk_s": {
+"row": 3,
+"frames": 1,
+"fps": 10
+},
+"walk_e": {
+"row": 4,
+"frames": 1,
+"fps": 10
+},
+"walk_n": {
+"row": 5,
+"frames": 1,
+"fps": 10
+}
+},
+"dirs": 3
+}
+},
+"v_ronin": {
+"name": "江湖客",
+"title": "",
+"world": "",
+"faction": "",
+"fid": "orig",
+"look": "",
+"about": "",
+"weapon": "",
+"attack": "",
+"moves": [],
+"original": true,
+"sheet": {
+"src": "pili",
+"cell": 48,
+"foot": 45,
+"anims": {
+"idle_s": {
+"row": 0,
+"frames": 1,
+"fps": 6
+},
+"idle_e": {
+"row": 1,
+"frames": 1,
+"fps": 6
+},
+"idle_n": {
+"row": 2,
+"frames": 1,
+"fps": 6
+},
+"walk_s": {
+"row": 3,
+"frames": 1,
+"fps": 10
+},
+"walk_e": {
+"row": 4,
+"frames": 1,
+"fps": 10
+},
+"walk_n": {
+"row": 5,
+"frames": 1,
+"fps": 10
+}
+},
+"dirs": 3
+}
+},
+"v_maiden": {
+"name": "姑娘",
+"title": "",
+"world": "",
+"faction": "",
+"fid": "orig",
+"look": "",
+"about": "",
+"weapon": "",
+"attack": "",
+"moves": [],
+"original": true,
+"sheet": {
+"src": "pili",
+"cell": 48,
+"foot": 45,
+"anims": {
+"idle_s": {
+"row": 0,
+"frames": 1,
+"fps": 6
+},
+"idle_e": {
+"row": 1,
+"frames": 1,
+"fps": 6
+},
+"idle_n": {
+"row": 2,
+"frames": 1,
+"fps": 6
+},
+"walk_s": {
+"row": 3,
+"frames": 1,
+"fps": 10
+},
+"walk_e": {
+"row": 4,
+"frames": 1,
+"fps": 10
+},
+"walk_n": {
+"row": 5,
+"frames": 1,
+"fps": 10
+}
+},
+"dirs": 3
+}
+},
+"v_monk": {
+"name": "小和尚",
+"title": "",
+"world": "",
+"faction": "",
+"fid": "orig",
+"look": "",
+"about": "",
+"weapon": "",
+"attack": "",
+"moves": [],
+"original": true,
+"sheet": {
+"src": "pili",
+"cell": 48,
+"foot": 46,
+"anims": {
+"idle_s": {
+"row": 0,
+"frames": 1,
+"fps": 6
+},
+"idle_e": {
+"row": 1,
+"frames": 1,
+"fps": 6
+},
+"idle_n": {
+"row": 2,
+"frames": 1,
+"fps": 6
+},
+"walk_s": {
+"row": 3,
+"frames": 1,
+"fps": 10
+},
+"walk_e": {
+"row": 4,
+"frames": 1,
+"fps": 10
+},
+"walk_n": {
+"row": 5,
+"frames": 1,
+"fps": 10
+}
+},
+"dirs": 3
+}
+},
+"v_guard": {
+"name": "侍衛",
+"title": "",
+"world": "",
+"faction": "",
+"fid": "orig",
+"look": "",
+"about": "",
+"weapon": "",
+"attack": "",
+"moves": [],
+"original": true,
+"sheet": {
+"src": "pili",
+"cell": 48,
+"foot": 44,
+"anims": {
+"idle_s": {
+"row": 0,
+"frames": 1,
+"fps": 6
+},
+"idle_e": {
+"row": 1,
+"frames": 1,
+"fps": 6
+},
+"idle_n": {
+"row": 2,
+"frames": 1,
+"fps": 6
+},
+"walk_s": {
+"row": 3,
+"frames": 1,
+"fps": 10
+},
+"walk_e": {
+"row": 4,
+"frames": 1,
+"fps": 10
+},
+"walk_n": {
+"row": 5,
+"frames": 1,
+"fps": 10
+}
+},
+"dirs": 3
+}
+},
+"v_boatman": {
+"name": "船夫",
+"title": "",
+"world": "",
+"faction": "",
+"fid": "orig",
+"look": "",
+"about": "",
+"weapon": "",
+"attack": "",
+"moves": [],
+"original": true,
+"sheet": {
+"src": "pili",
+"cell": 48,
+"foot": 45,
+"anims": {
+"idle_s": {
+"row": 0,
+"frames": 1,
+"fps": 6
+},
+"idle_e": {
+"row": 1,
+"frames": 1,
+"fps": 6
+},
+"idle_n": {
+"row": 2,
+"frames": 1,
+"fps": 6
+},
+"walk_s": {
+"row": 3,
+"frames": 1,
+"fps": 10
+},
+"walk_e": {
+"row": 4,
+"frames": 1,
+"fps": 10
+},
+"walk_n": {
+"row": 5,
+"frames": 1,
+"fps": 10
+}
+},
+"dirs": 3
+}
+},
+"v_vendor": {
+"name": "小販",
+"title": "",
+"world": "",
+"faction": "",
+"fid": "orig",
+"look": "",
+"about": "",
+"weapon": "",
+"attack": "",
+"moves": [],
+"original": true,
+"sheet": {
+"src": "pili",
+"cell": 48,
+"foot": 45,
+"anims": {
+"idle_s": {
+"row": 0,
+"frames": 1,
+"fps": 6
+},
+"idle_e": {
+"row": 1,
+"frames": 1,
+"fps": 6
+},
+"idle_n": {
+"row": 2,
+"frames": 1,
+"fps": 6
+},
+"walk_s": {
+"row": 3,
+"frames": 1,
+"fps": 10
+},
+"walk_e": {
+"row": 4,
+"frames": 1,
+"fps": 10
+},
+"walk_n": {
+"row": 5,
+"frames": 1,
+"fps": 10
+}
+},
+"dirs": 3
+}
 }
 };

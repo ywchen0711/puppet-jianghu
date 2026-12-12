@@ -1,5 +1,6 @@
 // Boot, main loop, mode switching, menus.
-import { G, newGame, save, load, slotInfo, memberStats, knownSkills, ITEMS, BELLS, healAll, avgLevel, giveExp } from './state.js';
+import { G, newGame, save, load, slotInfo, memberStats, knownSkills, ITEMS, BELLS, healAll, avgLevel, giveExp, learnArt } from './state.js';
+import { ARTS, MAX_ARTS } from './arts.js';
 import { MAPS, PLACES } from './maps.js';
 import { Explore } from './explore.js';
 import { Battle } from './battle.js';
@@ -39,7 +40,13 @@ export const game = {
   },
   async enter() {
     const def = MAPS()[G.s.map];
-    const ex = new Explore(G.s.map, def, this);
+    // saves from before the maps were enlarged (v1) keep the map but not the position
+    if ((G.s.v || 1) < 2) {
+      const st = G.s.map === 'world' ? (MAPS().world.spots[G.s.lastPlace] || MAPS().world.spots.dukou) : def.spots.start;
+      G.s.x = st[0]; G.s.y = st[1]; G.s.v = 2;
+    }
+    let ex = new Explore(G.s.map, def, this);
+    if (ex.map.solid(G.s.x, G.s.y)) { const st = def.spots.start || def.spots.dukou; G.s.x = st[0]; G.s.y = st[1]; ex = new Explore(G.s.map, def, this); }
     // world-map buildings: entrance on the cell below each place
     this.explore = ex;
     this.refresh();
@@ -189,7 +196,8 @@ function statusHtml(k) {
   return `<div class="st-name">${esc(k === 'hero' ? G.s.heroName : c.name)}<small>${esc(c.title || '')}</small></div>
   <div class="st-sub">${esc(c.world)}・${esc(c.faction || '')}　品級 ${st.rank}　第 ${m.lv} 重（${m.exp}/${expNeed(m.lv)}）</div>
   <div class="st-grid"><span>氣血 ${m.hp}/${st.hp}</span><span>內力 ${m.mp}/${st.mp}</span><span>外功 ${st.atk}</span><span>內功 ${st.int}</span><span>防禦 ${st.def}</span><span>身法 ${st.spd}</span><span>移動 ${st.mov}</span></div>
-  <div class="st-sk">${sk.map((s) => `<div class="${s.learn <= m.lv ? '' : 'locked'}"><b style="color:${s.color}">${esc(s.name)}</b>${s.ult ? '〔絕〕' : ''}　<small>${esc(s.desc)}・內力${s.mp}${s.learn > m.lv ? `・第${s.learn}重習得` : ''}</small></div>`).join('')}</div>
+  <div class="st-sk">${sk.map((s) => `<div class="${s.learn <= m.lv ? '' : 'locked'}"><b style="color:${s.color}">${esc(s.name)}</b>${s.ult ? '〔絕〕' : ''}　<small>${esc(s.desc)}・內力${s.mp}${s.learn > m.lv ? `・第${s.learn}重習得` : ''}</small></div>`).join('')}
+  ${knownSkills(k).filter((s) => s.art).map((s) => `<div><b style="color:${s.color}">${esc(s.name)}</b>〔秘笈〕　<small>${esc(s.desc)}・內力${s.mp}</small></div>`).join('')}</div>
   ${c.look ? `<div class="st-look">${esc(c.look)}</div>` : ''}`;
 }
 
@@ -230,6 +238,30 @@ async function partyMenu() {
   }, 'wide');
 }
 
+// read a manual: pick who learns it, and what to forget when they already know MAX_ARTS
+async function teachArt(itemKey) {
+  const id = ITEMS[itemKey].use.art, a = ARTS[id];
+  const keys = Object.keys(G.s.members);
+  const nm = (m) => (m === 'hero' ? G.s.heroName : CHARS[m].name);
+  const i = await choose([...keys.map((m) => {
+    const arts = (G.s.members[m].arts || []);
+    return { label: nm(m), sub: arts.includes(id) ? '已習得' : `秘笈 ${arts.length}/${MAX_ARTS}${arts.length ? '：' + arts.map((x) => ARTS[x].name).join('、') : ''}`, disabled: arts.includes(id) };
+  }), { label: '取消' }], { title: `誰來研讀《${a.name}》？`, cancel: keys.length, cls: 'wide' });
+  if (i >= keys.length) return false;
+  let r = learnArt(keys[i], id);
+  if (r === 'full') {
+    const arts = G.s.members[keys[i]].arts;
+    const j = await choose([...arts.map((x) => ({ label: `忘掉《${ARTS[x].name}》` })), { label: '算了' }], { title: `${nm(keys[i])}已習 ${MAX_ARTS} 門秘笈，要捨棄哪一門？`, cancel: arts.length });
+    if (j >= arts.length) return false;
+    r = learnArt(keys[i], id, arts[j]);
+  }
+  if (r !== 'ok') return false;
+  G.s.items[itemKey]--;
+  sfx('ult');
+  toast(`${nm(keys[i])}習得《${a.name}》`);
+  return true;
+}
+
 async function itemMenu() {
   await panel((p) => {
     p.appendChild(el('h2', '', '物品'));
@@ -242,6 +274,7 @@ async function itemMenu() {
         const it = ITEMS[k];
         const row = el('div', 'irow', `<b>${esc(it.name)}</b> ×${G.s.items[k]}<small>${esc(it.desc)}</small>`);
         row.onclick = async () => {
+          if (it.use.art) { if (await teachArt(k)) draw(); return; }
           const keys = Object.keys(G.s.members);
           const i = await choose([...keys.map((m) => {
             const st = memberStats(m); const mm = G.s.members[m];

@@ -1,5 +1,6 @@
 // Game state, items, saving.
-import { statsAt, expNeed, skillsOf } from './units.js';
+import { statsAt, expNeed, skillsOf, FX } from './units.js';
+import { ARTS, ART_PRICE, artSkill, MAX_ARTS } from './arts.js';
 
 export const ITEMS = {
   herb: { name: '金創藥', desc: '回復一人 80 點氣血', price: 40, use: { hp: 80 } },
@@ -10,6 +11,10 @@ export const ITEMS = {
   wine: { name: '狀元紅', desc: '一人氣血內力全滿（珍品）', price: 0, use: { hp: 9999, mp: 9999 } },
   manual: { name: '武學殘頁', desc: '使用後一人等級提升 1', price: 0, use: { lv: 1 } },
 };
+// one manual item per art: bk_<id>
+for (const [id, a] of Object.entries(ARTS)) {
+  ITEMS['bk_' + id] = { name: `《${a.name}》`, desc: `武學秘笈：${a.desc}。一人至多另習 ${MAX_ARTS} 門`, price: ART_PRICE[a.tier], use: { art: id }, book: true };
+}
 
 export const BELLS = [
   { id: 'liuguang', name: '流光鈴' }, { id: 'hongyun', name: '紅雲鈴' }, { id: 'youming', name: '幽冥鈴' },
@@ -22,7 +27,7 @@ export const G = {
 
 export function newGame(name) {
   G.s = {
-    v: 1, heroName: name || '阿弦', map: 'xipeng', x: 14, y: 16, dir: 's',
+    v: 2, heroName: name || '阿弦', map: 'xipeng', x: 30, y: 34, dir: 's',
     party: ['hero'], members: {}, gold: 120, items: { herb: 3, qi: 1 }, flags: {}, bells: [],
     playTime: 0, chapter: 0, wins: 0,
   };
@@ -45,7 +50,19 @@ export function memberStats(key) {
 
 export function knownSkills(key) {
   const m = G.s.members[key];
-  return skillsOf(key).filter((k) => (k.learn || 1) <= (m ? m.lv : 99));
+  const own = skillsOf(key).filter((k) => (k.learn || 1) <= (m ? m.lv : 99));
+  return [...own, ...((m && m.arts) || []).filter((a) => ARTS[a]).map((a) => artSkill(a, FX))];
+}
+
+// teach an art from a manual: 'ok', 'known', or 'full' (then pass forget to replace one)
+export function learnArt(key, id, forget) {
+  const m = G.s.members[key];
+  m.arts = m.arts || [];
+  if (m.arts.includes(id)) return 'known';
+  if (forget) m.arts.splice(m.arts.indexOf(forget), 1);
+  if (m.arts.length >= MAX_ARTS) return 'full';
+  m.arts.push(id);
+  return 'ok';
 }
 
 export function healAll() {

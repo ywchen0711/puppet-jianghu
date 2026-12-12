@@ -280,7 +280,7 @@ export class Battle {
     if (foes[0].x !== u.x) u.face = Math.sign(foes[0].x - u.x);
   }
   async useItem(u) {
-    const keys = Object.keys(G.s.items).filter((k) => G.s.items[k] > 0 && ITEMS[k].use && !ITEMS[k].use.lv);
+    const keys = Object.keys(G.s.items).filter((k) => G.s.items[k] > 0 && ITEMS[k].use && !ITEMS[k].use.lv && !ITEMS[k].use.art);
     const i = await choose([...keys.map((k) => ({ label: `${ITEMS[k].name} ×${G.s.items[k]}`, sub: ITEMS[k].desc })), { label: '返回' }], { cls: 'bmenu wide', cancel: keys.length });
     if (i >= keys.length) return false;
     const it = ITEMS[keys[i]];
