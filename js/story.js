@@ -307,8 +307,9 @@ export function npcs(g, map) {
     }
   }
   sideNpcs(g, map, add, f);
-  // the people who join you along the way and wait in towns
-  return L;
+  // someone who has joined travels with you (or waits in reserve, reached from the menu), so they leave the map;
+  // roaming black-string puppets wearing a member's face are foes and stay
+  return L.filter((n) => n.foe || n.stay || !G.s.members[n.key]);
 }
 // ---------------------------------------------------------------- the wider world: new places, townsfolk
 const TOWNSFOLK = {
