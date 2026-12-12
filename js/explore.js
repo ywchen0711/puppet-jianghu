@@ -109,15 +109,18 @@ export class Explore {
   update(dt) {
     this.time += dt;
     const p = this.p;
-    const canMove = !busy() && !this.game.scripting;
-    if (p.moving) {
-      const sp = (this.run ? 7.5 : 4.6) * T;
+    // distance walked this frame; what is left after reaching a cell carries into the next cell,
+    // so walking over many cells moves the same amount every frame (no hitch at each cell)
+    const sp = (this.run ? 7.5 : 4.6) * T;
+    let left = 0;
+    const advance = (dist) => {
       const tx = p.x * T + T / 2, ty = p.y * T + T - 4;
       const dx = tx - p.px, dy = ty - p.py, d = Math.hypot(dx, dy);
-      if (d <= sp * dt) { p.px = tx; p.py = ty; p.moving = false; this.arrive(); }
-      else { p.px += dx / d * sp * dt; p.py += dy / d * sp * dt; }
-      p.t += dt;
-    }
+      if (d <= dist) { p.px = tx; p.py = ty; p.moving = false; left = dist - d; this.arrive(); }
+      else { p.px += dx / d * dist; p.py += dy / d * dist; }
+    };
+    if (p.moving) { advance(sp * dt); p.t += dt; }
+    const canMove = !busy() && !this.game.scripting && this.game.mode === this;
     if (!p.moving && canMove) {
       let dir = null;
       let best = 0;
@@ -133,6 +136,7 @@ export class Explore {
         if (!this.solid(p.x + dx, p.y + dy)) {
           p.x += dx; p.y += dy; p.moving = true;
           if (this.path) this.path.shift();
+          if (left > 0) advance(left);
         } else {
           this.path = null;
           // bump into a roaming foe
@@ -145,6 +149,7 @@ export class Explore {
       }
       if (!p.moving) p.t = 0;
     }
+    if (!p.moving && !canMove) p.t = 0;
     // NPC wandering and chasing foes
     for (const n of this.npcs) {
       n.t += dt;
