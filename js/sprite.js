@@ -59,6 +59,33 @@ export function animLen(key, anim) {
   return r ? r.frames / r.fps : 0.5;
 }
 
+// the lowest opaque row of each idle/walk frame, so every frame stands on the same ground line
+// (generated frames drift 1-3 px up and down, which made people hop as they walked)
+const feetCache = new Map();
+function feetOf(key, s, im) {
+  let m = feetCache.get(key);
+  if (m) return m;
+  m = {};
+  try {
+    const c = s.cell, cv = document.createElement('canvas');
+    cv.width = im.width; cv.height = im.height;
+    const x = cv.getContext('2d', { willReadFrequently: true });
+    x.drawImage(im, 0, 0);
+    for (const [name, a] of Object.entries(s.anims)) {
+      if (!/^(idle|walk)/.test(name)) continue;
+      const d = x.getImageData(0, a.row * c, a.frames * c, c).data, w = a.frames * c, out = [];
+      for (let f = 0; f < a.frames; f++) {
+        let foot = -1;
+        for (let yy = c - 1; yy >= 0 && foot < 0; yy--) for (let xx = f * c; xx < (f + 1) * c; xx++) if (d[(yy * w + xx) * 4 + 3] > 40) { foot = yy; break; }
+        out.push(foot);
+      }
+      m[a.row] = out;
+    }
+  } catch (e) { /* tainted canvas: fall back to the sheet's single foot line */ }
+  feetCache.set(key, m);
+  return m;
+}
+
 // draw at ground point (x, y). opts: t, loop, tint, alpha, scale, frame
 export function drawChar(ctx, key, anim, dir, x, y, opts = {}) {
   const s = sheetOf(key);
@@ -72,10 +99,14 @@ export function drawChar(ctx, key, anim, dir, x, y, opts = {}) {
   const c = s.cell, sc = (opts.scale || 1) * (SIZE[key] || 1);
   ctx.save();
   if (opts.alpha !== undefined) ctx.globalAlpha *= opts.alpha;
-  ctx.translate(Math.round(x), Math.round(y));
+  // snap to whole screen pixels (not map pixels) so the figure moves in step with the camera
+  const k = ctx.getTransform().a || 1;
+  ctx.translate(Math.round(x * k) / k, Math.round(y * k) / k);
   if (r.flip) ctx.scale(-1, 1);
   if (sc !== 1) ctx.scale(sc, sc);
-  ctx.drawImage(src, f * c, r.row * c, c, c, -c / 2, -s.foot - 1, c, c);
+  const ff = (anim === 'idle' || anim === 'walk') && feetOf(key, s, e.im)[r.row];
+  const foot = ff && ff[f] >= 0 ? ff[f] : s.foot;
+  ctx.drawImage(src, f * c, r.row * c, c, c, -c / 2, -foot - 1, c, c);
   ctx.restore();
 }
 
