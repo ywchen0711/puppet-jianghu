@@ -3,6 +3,7 @@
 // 天宇 (src 'tianyu') sheets: one row per anim, facing west.
 import { CHARS } from './data_chars.js';
 import { img, charUrl } from './assets.js';
+import { SIZE } from './data_sizes.js'; // evens out how big each sheet's figure is (tools/sizes.py)
 
 const tintCache = new Map();
 
@@ -68,7 +69,7 @@ export function drawChar(ctx, key, anim, dir, x, y, opts = {}) {
   if (!e.ready || !src) return;
   const loop = opts.loop !== undefined ? opts.loop : (anim === 'idle' || anim === 'walk');
   const f = opts.frame !== undefined ? Math.min(opts.frame, r.frames - 1) : frameAt(r, opts.t || 0, loop);
-  const c = s.cell, sc = opts.scale || 1;
+  const c = s.cell, sc = (opts.scale || 1) * (SIZE[key] || 1);
   ctx.save();
   if (opts.alpha !== undefined) ctx.globalAlpha *= opts.alpha;
   ctx.translate(Math.round(x), Math.round(y));

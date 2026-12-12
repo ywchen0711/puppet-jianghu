@@ -136,7 +136,7 @@ async function preloadNpcs(list) {
 // ---------------- input ----------------
 const held = new Set();
 addEventListener('keydown', (e) => {
-  if (UI.stack.length) return;
+  if (UI.stack.length || e.uiTook) return;
   if (game.mode && game.mode instanceof Battle) { if (game.mode.key(e)) e.preventDefault(); return; }
   if (!G.s || !game.explore || game.mode !== game.explore) return;
   if ((e.key === 'Escape' || e.key === 'm' || e.key === 'M' || e.key === 'Tab') && !game.scripting) { e.preventDefault(); openMenu(); return; }

@@ -93,6 +93,7 @@ assets/obj/       PixelLab map objects
 python tools/build_originals.py   # download the hero, 弦伯, 斷弦人 and villagers from PixelLab
 python tools/build_assets.py      # pack C:/PiliRoster and C:/TianyuRoster sprites, write js/data_chars.js
 python tools/build_tiles.py       # tileset corner maps -> js/data_tiles.js
+python tools/sizes.py             # per-character draw scale so everyone stands the same size -> js/data_sizes.js
 python tools/fonts.py             # re-subset the font after changing text (needs raw/font/*.otf)
 node tools/story.mjs              # autopilot through the whole story in headless Chrome
 ```

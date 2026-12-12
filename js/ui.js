@@ -12,8 +12,15 @@ function popModal(h) { const i = UI.stack.lastIndexOf(h); if (i >= 0) UI.stack.s
 
 window.addEventListener('keydown', (e) => {
   const h = UI.stack[UI.stack.length - 1];
+  if (h) e.uiTook = true; // a modal saw this key: the map must not act on it too (it would re-open the talk that just ended)
   if (h && h.key) { if (h.key(e) !== false) e.preventDefault(); }
 });
+
+// a click or tap anywhere advances dialogue (not choices or menus)
+window.addEventListener('pointerdown', (e) => {
+  const h = UI.stack[UI.stack.length - 1];
+  if (h && h.tap) { e.stopPropagation(); e.preventDefault(); h.tap(); }
+}, true);
 
 export function el(tag, cls, html) {
   const e = document.createElement(tag);
@@ -58,8 +65,7 @@ export function say(who, text, opts = {}) {
       if (!done) { clearInterval(tick); tx.textContent = full; done = true; box.classList.add('done'); return; }
       popModal(h); box.remove(); resolve();
     };
-    const h = { key: (e) => { if (['Enter', ' ', 'z', 'Z', 'j', 'J', 'Escape'].includes(e.key)) adv(); } };
-    box.addEventListener('pointerdown', (e) => { e.stopPropagation(); adv(); });
+    const h = { key: (e) => { if (!e.repeat && ['Enter', ' ', 'z', 'Z', 'j', 'J', 'Escape'].includes(e.key)) adv(); }, tap: adv };
     pushModal(h);
   });
 }
