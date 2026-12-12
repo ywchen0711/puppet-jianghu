@@ -101,6 +101,9 @@ export class Explore {
     if (o) return this.game.door(o);
   }
   async talk(n) {
+    // one encounter at a time: a bump and a chasing foe can both fire in the same frame,
+    // and a second call while the first is running would start a second fight right after it
+    if (this.game.scripting) return;
     this.path = null;
     if (n.x !== this.p.x) this.p.dir = n.x > this.p.x ? 'e' : 'w'; else this.p.dir = n.y > this.p.y ? 's' : 'n';
     if (!n.fixed) n.dir = this.p.x > n.x ? 'e' : this.p.x < n.x ? 'w' : (this.p.y < n.y ? 'n' : 's');
@@ -161,7 +164,7 @@ export class Explore {
         if (d <= sp * dt) { n.px = tx; n.py = ty; n.moving = false; } else { n.px += dx / d * sp * dt; n.py += dy / d * sp * dt; }
         continue;
       }
-      if (!canMove) continue;
+      if (busy() || this.game.scripting || this.game.mode !== this) continue;
       if (n.foe && Math.abs(n.x - p.x) + Math.abs(n.y - p.y) <= 1 && !p.moving) { this.talk(n); continue; }
       if ((n.wander || n.foe) && n.t > (n.next || 0)) {
         n.next = n.t + 0.8 + Math.random() * 2.2;
