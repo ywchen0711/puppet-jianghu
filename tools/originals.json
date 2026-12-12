@@ -32,12 +32,12 @@
   "original": true,
   "sheet": {
    "src": "pili",
-   "cell": 64,
-   "foot": 48,
+   "cell": 80,
+   "foot": 61,
    "anims": {
     "idle_s": {
      "row": 0,
-     "frames": 4,
+     "frames": 1,
      "fps": 6
     },
     "idle_e": {
