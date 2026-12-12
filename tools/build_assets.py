@@ -1,0 +1,109 @@
+"""Pack the 霹靂 and 天宇 roster sprites into compact game sheets and write js/data_chars.js.
+
+  python tools/build_assets.py            # all characters
+Sources: C:/PiliRoster/assets (8-direction top-down atlases) and C:/TianyuRoster/assets (west-facing side sheets).
+Output:  assets/chars/<key>.png + js/data_chars.js (one entry per character: sheet layout, moves, look).
+"""
+import json, os, sys
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PILI = 'C:/PiliRoster/assets'
+TIANYU = 'C:/TianyuRoster/assets'
+OUT = os.path.join(ROOT, 'assets', 'chars')
+os.makedirs(OUT, exist_ok=True)
+
+# variants we leave out (one sprite per person)
+SKIP = {'yihaohan', 'zangshenmi', 'haipailangzi2', 'haipailangzi3'}
+
+PILI_ROWS = [  # (name, source anim, direction)
+    ('idle_s', 'idle', 'south'), ('idle_e', 'idle', 'east'), ('idle_n', 'idle', 'north'),
+    ('walk_s', 'walk', 'south'), ('walk_e', 'walk', 'east'), ('walk_n', 'walk', 'north'),
+    ('attack', 'attack1', 'east'), ('attack2', 'attack2', 'east'),
+    ('m1', 'm1', 'east'), ('m2', 'm2', 'east'), ('m3', 'm3', 'east'), ('m4', 'm4', 'east'),
+    ('guard', 'guard', 'east'), ('hurt', 'hurt', 'east'), ('death', 'death', 'east'),
+]
+PILI_FPS = {'idle': 8, 'walk': 10, 'attack': 14, 'attack2': 12, 'm1': 11, 'm2': 11, 'm3': 11, 'm4': 11,
+            'guard': 12, 'hurt': 12, 'death': 9}
+
+
+def foot_of(img, cell, row, col=0):
+    """Lowest opaque row of a cell (feet)."""
+    box = img.crop((col * cell, row * cell, col * cell + cell, row * cell + cell))
+    a = box.getchannel('A')
+    bb = a.point(lambda v: 255 if v > 40 else 0).getbbox()
+    return (bb[3] - 1) if bb else cell - 8, bb
+
+
+def build_pili(c):
+    meta = json.load(open(f'{PILI}/sheets/{c["id"]}.json', encoding='utf-8'))['meta']
+    src = Image.open(f'{PILI}/sheets/{c["id"]}.png').convert('RGBA')
+    cell = meta['cell']
+    dirs = meta['directions']
+    rows, anims = [], {}
+    for name, a, d in PILI_ROWS:
+        if a not in meta['animations']:
+            continue
+        am = meta['animations'][a]
+        n = am['counts'][d]
+        sy = am['block']['y'] + dirs.index(d) * cell
+        sx = am['block']['x']
+        rows.append((sx, sy, n))
+        base = name.split('_')[0]
+        anims[name] = {'row': len(rows) - 1, 'frames': n, 'fps': PILI_FPS.get(base, 10)}
+    cols = max(r[2] for r in rows)
+    sheet = Image.new('RGBA', (cols * cell, len(rows) * cell))
+    for i, (sx, sy, n) in enumerate(rows):
+        sheet.paste(src.crop((sx, sy, sx + n * cell, sy + cell)), (0, i * cell))
+    key = 'p_' + c['id']
+    sheet.save(f'{OUT}/{key}.png', optimize=True)
+    return key, {'src': 'pili', 'cell': cell, 'foot': meta['foot_y'], 'anims': anims, 'dirs': 3}
+
+
+def build_tianyu(c):
+    src = Image.open(f'{TIANYU}/chars/{c["id"]}.png').convert('RGBA')
+    cell = 80
+    anims = {}
+    for a, v in c['sheet']['anims'].items():
+        anims[a] = {'row': v['row'], 'frames': v['frames'], 'fps': 8 if a == 'idle' else 10 if a == 'walk' else 11}
+    foot, _ = foot_of(src, cell, anims['idle']['row'])
+    key = 't_' + c['id']
+    src.save(f'{OUT}/{key}.png', optimize=True)
+    return key, {'src': 'tianyu', 'cell': cell, 'foot': foot, 'anims': anims, 'dirs': 1}
+
+
+def main():
+    out = {}
+    pr = json.load(open(f'{PILI}/roster.json', encoding='utf-8'))
+    tr = json.load(open(f'{TIANYU}/roster.json', encoding='utf-8'))
+    pf = {f['id']: f['name'] for f in pr['factions']}
+    tf = {f['id']: f['name'] for f in tr['factions']}
+    for c in pr['characters']:
+        key, sheet = build_pili(c)
+        out[key] = {'name': c['name'], 'title': c.get('title', ''), 'world': '霹靂', 'faction': pf.get(c['faction'], ''),
+                    'fid': c['faction'], 'look': c.get('look', ''), 'about': c.get('about', ''),
+                    'weapon': c.get('weapon', ''), 'attack': '普攻',
+                    'moves': [{'k': m['key'], 'name': m['name'], 'fx': m.get('fx', 'qi'), 'color': m.get('color', '#fff')}
+                              for m in c.get('moves', [])], 'sheet': sheet}
+        print('pili', c['id'])
+    for c in tr['characters']:
+        if c['id'] in SKIP:
+            continue
+        key, sheet = build_tianyu(c)
+        out[key] = {'name': c['name'].replace('２', ''), 'title': c.get('title', ''), 'world': '天宇',
+                    'faction': tf.get(c['faction'], ''), 'fid': c['faction'], 'look': c.get('look', ''), 'about': '',
+                    'weapon': '', 'attack': c.get('attack', '普攻'),
+                    'moves': [{'k': m['key'], 'name': m['name'], 'fx': m.get('fx', 'qi'), 'color': m.get('color', '#fff')}
+                              for m in c.get('moves', [])], 'sheet': sheet}
+        print('tianyu', c['id'])
+    # hero and the original characters (made for this game) are merged in from tools/originals.json
+    orig = os.path.join(ROOT, 'tools', 'originals.json')
+    if os.path.exists(orig):
+        out.update(json.load(open(orig, encoding='utf-8')))
+    js = '// generated by tools/build_assets.py; do not edit\nexport const CHARS = ' + json.dumps(out, ensure_ascii=False, indent=0) + ';\n'
+    open(os.path.join(ROOT, 'js', 'data_chars.js'), 'w', encoding='utf-8').write(js)
+    print(len(out), 'characters')
+
+
+if __name__ == '__main__':
+    main()

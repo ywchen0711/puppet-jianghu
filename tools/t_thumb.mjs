@@ -1,0 +1,10 @@
+import { launch } from './lib.mjs';
+const T = await launch({ w: 1280, h: 720 });
+const { ev } = T;
+await T.page.click('.tbtn'); await T.wait(300); await T.page.click('.namebox button'); await T.wait(1500); await T.page.mouse.move(2, 2);
+await ev(async () => { const d = window.__dbg; d.UI.stack.length = 0; document.getElementById('ui').innerHTML = ''; d.game.scripting = false;
+  const st = await import('./js/state.js'); d.G.s.members = {}; d.G.s.party = [];
+  for (const k of ['hero', 'p_suhuanzhen', 't_liangjuanshu', 'p_yiyeshu', 'p_yexiaochai', 't_shangguancanxin']) st.addMember(k, 15);
+  d.game.fight({ field: 'temple', enemies: [{ key: 'p_heibailangjun', lv: 15, boss: 1 }, { key: 't_heianmingzun', lv: 15 }, { key: 't_mokong', lv: 14, puppet: true }, { key: 'p_guiwangguan', lv: 14 }], canLose: true }); });
+await T.wait(2500); await T.shot('60_thumb_raw');
+await T.browser.close();

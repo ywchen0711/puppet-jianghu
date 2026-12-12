@@ -1,0 +1,411 @@
+{
+ "hero": {
+  "name": "阿弦",
+  "title": "戲棚村・老戲師之徒",
+  "world": "戲棚村",
+  "faction": "主角",
+  "fid": "orig",
+  "look": "黑髮束髻繫白綢帶，天藍短褂配白色內袍，腰間一柄素劍與一尊小戲偶。",
+  "about": "",
+  "weapon": "",
+  "attack": "素劍斬",
+  "moves": [
+   {
+    "k": "m1",
+    "name": "弦劍・一線天",
+    "fx": "beam",
+    "color": "#7fe0ff"
+   },
+   {
+    "k": "m2",
+    "name": "迴風斬",
+    "fx": "burst",
+    "color": "#b8f0ff"
+   },
+   {
+    "k": "m3",
+    "name": "牽絲・萬象登台",
+    "fx": "sound",
+    "color": "#ffd45a"
+   }
+  ],
+  "original": true,
+  "sheet": {
+   "src": "pili",
+   "cell": 64,
+   "foot": 48,
+   "anims": {
+    "idle_s": {
+     "row": 0,
+     "frames": 4,
+     "fps": 6
+    },
+    "idle_e": {
+     "row": 1,
+     "frames": 4,
+     "fps": 6
+    },
+    "idle_n": {
+     "row": 2,
+     "frames": 4,
+     "fps": 6
+    },
+    "walk_s": {
+     "row": 3,
+     "frames": 8,
+     "fps": 10
+    },
+    "walk_e": {
+     "row": 4,
+     "frames": 8,
+     "fps": 10
+    },
+    "walk_n": {
+     "row": 5,
+     "frames": 8,
+     "fps": 10
+    },
+    "attack": {
+     "row": 6,
+     "frames": 9,
+     "fps": 14
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9,
+     "fps": 11
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9,
+     "fps": 11
+    },
+    "m3": {
+     "row": 9,
+     "frames": 9,
+     "fps": 11
+    },
+    "guard": {
+     "row": 10,
+     "frames": 7,
+     "fps": 12
+    },
+    "hurt": {
+     "row": 11,
+     "frames": 7,
+     "fps": 12
+    },
+    "death": {
+     "row": 12,
+     "frames": 9,
+     "fps": 9
+    }
+   },
+   "dirs": 3
+  }
+ },
+ "duanxian": {
+  "name": "斷弦人",
+  "title": "無相戲主",
+  "world": "雙界",
+  "faction": "幕後",
+  "fid": "orig",
+  "look": "裂紋白瓷面具，黑紫層疊長袍末端散成黑線，雙手垂下數十條發光的紫色戲偶絲線。",
+  "about": "",
+  "weapon": "",
+  "attack": "絲鞭",
+  "moves": [
+   {
+    "k": "m1",
+    "name": "千絲縛魂",
+    "fx": "sound",
+    "color": "#b070ff"
+   },
+   {
+    "k": "m2",
+    "name": "斷弦風暴",
+    "fx": "burst",
+    "color": "#8040d0"
+   },
+   {
+    "k": "m3",
+    "name": "無相・落幕",
+    "fx": "beam",
+    "color": "#e0a0ff"
+   }
+  ],
+  "original": true,
+  "sheet": {
+   "src": "pili",
+   "cell": 72,
+   "foot": 57,
+   "anims": {
+    "idle_s": {
+     "row": 0,
+     "frames": 9,
+     "fps": 6
+    },
+    "idle_e": {
+     "row": 1,
+     "frames": 9,
+     "fps": 6
+    },
+    "idle_n": {
+     "row": 2,
+     "frames": 9,
+     "fps": 6
+    },
+    "walk_s": {
+     "row": 3,
+     "frames": 9,
+     "fps": 10
+    },
+    "walk_e": {
+     "row": 4,
+     "frames": 9,
+     "fps": 10
+    },
+    "walk_n": {
+     "row": 5,
+     "frames": 9,
+     "fps": 10
+    },
+    "attack": {
+     "row": 6,
+     "frames": 9,
+     "fps": 14
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9,
+     "fps": 11
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9,
+     "fps": 11
+    },
+    "m3": {
+     "row": 9,
+     "frames": 9,
+     "fps": 11
+    },
+    "hurt": {
+     "row": 10,
+     "frames": 7,
+     "fps": 12
+    },
+    "death": {
+     "row": 11,
+     "frames": 9,
+     "fps": 9
+    }
+   },
+   "dirs": 3
+  }
+ },
+ "xianbo": {
+  "name": "弦伯",
+  "title": "戲棚村老戲師",
+  "world": "戲棚村",
+  "faction": "戲棚村",
+  "fid": "orig",
+  "look": "白髮白鬚，圓框眼鏡，褪色的褐色長衫，右手套著一尊小戲偶。",
+  "about": "",
+  "weapon": "",
+  "attack": "戲偶點",
+  "moves": [],
+  "original": true,
+  "sheet": {
+   "src": "pili",
+   "cell": 48,
+   "foot": 43,
+   "anims": {
+    "idle_s": {
+     "row": 0,
+     "frames": 4,
+     "fps": 6
+    },
+    "idle_e": {
+     "row": 1,
+     "frames": 4,
+     "fps": 6
+    },
+    "idle_n": {
+     "row": 2,
+     "frames": 4,
+     "fps": 6
+    },
+    "walk_s": {
+     "row": 3,
+     "frames": 8,
+     "fps": 10
+    },
+    "walk_e": {
+     "row": 4,
+     "frames": 8,
+     "fps": 10
+    },
+    "walk_n": {
+     "row": 5,
+     "frames": 8,
+     "fps": 10
+    }
+   },
+   "dirs": 3
+  }
+ },
+ "v_aunt": {
+  "name": "村婦",
+  "title": "",
+  "world": "",
+  "faction": "",
+  "fid": "orig",
+  "look": "",
+  "about": "",
+  "weapon": "",
+  "attack": "",
+  "moves": [],
+  "original": true,
+  "sheet": {
+   "src": "pili",
+   "cell": 48,
+   "foot": 46,
+   "anims": {
+    "idle_s": {
+     "row": 0,
+     "frames": 1,
+     "fps": 6
+    },
+    "idle_e": {
+     "row": 1,
+     "frames": 1,
+     "fps": 6
+    },
+    "idle_n": {
+     "row": 2,
+     "frames": 1,
+     "fps": 6
+    },
+    "walk_s": {
+     "row": 3,
+     "frames": 1,
+     "fps": 10
+    },
+    "walk_e": {
+     "row": 4,
+     "frames": 1,
+     "fps": 10
+    },
+    "walk_n": {
+     "row": 5,
+     "frames": 1,
+     "fps": 10
+    }
+   },
+   "dirs": 3
+  }
+ },
+ "v_keeper": {
+  "name": "掌櫃",
+  "title": "",
+  "world": "",
+  "faction": "",
+  "fid": "orig",
+  "look": "",
+  "about": "",
+  "weapon": "",
+  "attack": "",
+  "moves": [],
+  "original": true,
+  "sheet": {
+   "src": "pili",
+   "cell": 48,
+   "foot": 45,
+   "anims": {
+    "idle_s": {
+     "row": 0,
+     "frames": 1,
+     "fps": 6
+    },
+    "idle_e": {
+     "row": 1,
+     "frames": 1,
+     "fps": 6
+    },
+    "idle_n": {
+     "row": 2,
+     "frames": 1,
+     "fps": 6
+    },
+    "walk_s": {
+     "row": 3,
+     "frames": 1,
+     "fps": 10
+    },
+    "walk_e": {
+     "row": 4,
+     "frames": 1,
+     "fps": 10
+    },
+    "walk_n": {
+     "row": 5,
+     "frames": 1,
+     "fps": 10
+    }
+   },
+   "dirs": 3
+  }
+ },
+ "v_kid": {
+  "name": "村童",
+  "title": "",
+  "world": "",
+  "faction": "",
+  "fid": "orig",
+  "look": "",
+  "about": "",
+  "weapon": "",
+  "attack": "",
+  "moves": [],
+  "original": true,
+  "sheet": {
+   "src": "pili",
+   "cell": 48,
+   "foot": 46,
+   "anims": {
+    "idle_s": {
+     "row": 0,
+     "frames": 1,
+     "fps": 6
+    },
+    "idle_e": {
+     "row": 1,
+     "frames": 1,
+     "fps": 6
+    },
+    "idle_n": {
+     "row": 2,
+     "frames": 1,
+     "fps": 6
+    },
+    "walk_s": {
+     "row": 3,
+     "frames": 1,
+     "fps": 10
+    },
+    "walk_e": {
+     "row": 4,
+     "frames": 1,
+     "fps": 10
+    },
+    "walk_n": {
+     "row": 5,
+     "frames": 1,
+     "fps": 10
+    }
+   },
+   "dirs": 3
+  }
+ }
+}
