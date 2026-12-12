@@ -1,26 +1,76 @@
-// Music (CC tracks, see CREDITS.md) and small synthesized sound effects.
-let ac = null, cur = null, curName = '', vol = 0.5, muted = localStorage.getItem('pj-mute') === '1';
+// Music (an original score made with PixelLab, see CREDITS.md) and small synthesized sound effects.
+// Tracks play through Web Audio so they loop seamlessly between the loop points in assets/music/loops.json
+// (the intro plays once, the ending never); without Web Audio they fall back to a plain looping <audio>.
+let ac = null, curName = '', vol = 0.5, muted = localStorage.getItem('pj-mute') === '1';
+let mus = null; // { name, src, gain } or { name, el }
+let master = null;
+const bufs = new Map();
+let loops = null;
+const loopsP = fetch('assets/music/loops.json').then((r) => r.json()).then((j) => { loops = j; }).catch(() => { loops = {}; });
 
 function ctx() {
   if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; } }
   if (ac && ac.state === 'suspended') ac.resume();
   return ac;
 }
-window.addEventListener('pointerdown', () => { ctx(); if (cur && cur.paused && !muted) cur.play().catch(() => {}); }, { once: false });
-window.addEventListener('keydown', () => { ctx(); if (cur && cur.paused && !muted) cur.play().catch(() => {}); });
+function wake() { ctx(); if (mus && mus.el && mus.el.paused && !muted) mus.el.play().catch(() => {}); }
+window.addEventListener('pointerdown', wake);
+window.addEventListener('keydown', wake);
 
-export function music(name) {
+function musicBus(a) {
+  if (!master) { master = a.createGain(); master.gain.value = muted ? 0 : vol; master.connect(a.destination); }
+  return master;
+}
+function load(a, name) {
+  if (!bufs.has(name)) {
+    bufs.set(name, fetch(`assets/music/${name}.mp3`).then((r) => r.arrayBuffer())
+      .then((ab) => new Promise((res, rej) => a.decodeAudioData(ab, res, rej))));
+    // keep memory down: only the last few decoded tracks stay
+    if (bufs.size > 4) bufs.delete(bufs.keys().next().value);
+  }
+  return bufs.get(name);
+}
+function fadeOut(m) {
+  if (!m) return;
+  if (m.el) { const o = m.el; let v = o.volume; const t = setInterval(() => { v -= 0.05; if (v <= 0) { clearInterval(t); o.pause(); } else o.volume = v; }, 40); return; }
+  const t = ac.currentTime;
+  m.gain.gain.cancelScheduledValues(t); m.gain.gain.setValueAtTime(m.gain.gain.value, t); m.gain.gain.linearRampToValueAtTime(0, t + 0.9);
+  try { m.src.stop(t + 1); } catch (e) { /* not started */ }
+}
+
+export async function music(name) {
   if (name === curName) return;
   curName = name;
-  const old = cur;
-  if (old) { const o = old; let v = o.volume; const t = setInterval(() => { v -= 0.05; if (v <= 0) { clearInterval(t); o.pause(); } else o.volume = v; }, 40); }
-  if (!name) { cur = null; return; }
-  cur = new Audio(`assets/music/${name}.mp3`);
-  cur.loop = true;
-  cur.volume = muted ? 0 : vol;
-  if (!muted) cur.play().catch(() => {});
+  const old = mus; mus = null;
+  if (old && (old.el || ac)) fadeOut(old);
+  if (!name) return;
+  const a = ctx();
+  if (!a) {
+    const el = new Audio(`assets/music/${name}.mp3`); el.loop = true; el.volume = muted ? 0 : vol;
+    mus = { name, el }; if (!muted) el.play().catch(() => {});
+    return;
+  }
+  await loopsP;
+  let buf;
+  try { buf = await load(a, name); } catch (e) { return; }
+  if (curName !== name) return; // the scene changed while it loaded
+  const src = a.createBufferSource(); src.buffer = buf;
+  const lp = loops[name];
+  if (lp !== null) {
+    src.loop = true;
+    if (lp) { src.loopStart = lp[0]; src.loopEnd = lp[1]; }
+  }
+  const gain = a.createGain(); gain.gain.value = 0;
+  src.connect(gain); gain.connect(musicBus(a));
+  gain.gain.linearRampToValueAtTime(1, a.currentTime + 0.6);
+  src.start();
+  mus = { name, src, gain };
 }
-export function setMuted(m) { muted = m; localStorage.setItem('pj-mute', m ? '1' : '0'); if (cur) { cur.volume = m ? 0 : vol; if (!m) cur.play().catch(() => {}); } }
+export function setMuted(m) {
+  muted = m; localStorage.setItem('pj-mute', m ? '1' : '0');
+  if (master) master.gain.value = m ? 0 : vol;
+  if (mus && mus.el) { mus.el.volume = m ? 0 : vol; if (!m) mus.el.play().catch(() => {}); }
+}
 export function isMuted() { return muted; }
 
 function tone(f0, f1, dur, type = 'square', gain = 0.08, delay = 0) {

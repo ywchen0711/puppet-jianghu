@@ -155,7 +155,7 @@ function world() {
     b.o(p.icon, p.x, p.y, { place: id, hidden: id === 'wuxiang' });
     b.spot(id, p.x, p.y + 1);
   }
-  return b.done({ name: '雙界', music: 'road1', world: true });
+  return b.done({ name: '雙界', music: 'world', world: true });
 }
 
 // ---------------- scenes ----------------
@@ -168,7 +168,7 @@ function xipeng() {
   b.clear(13, 17, 5, 5).set(14, 21, ',').set(16, 21, ',');
   b.spot('stage', 15, 7).spot('start', 15, 16).spot('xianbo', 13, 7).spot('kid', 8, 12).spot('aunt', 22, 11).spot('man', 18, 17);
   b.exit(13, 21, 5, 1, 'world', PLACES.xipeng.x, PLACES.xipeng.y + 1);
-  return b.done({ name: '戲棚村', music: 'mountain', field: 'field' });
+  return b.done({ name: '戲棚村', music: 'village', field: 'field' });
 }
 
 function dukou() {
@@ -185,7 +185,7 @@ function dukou() {
     .spot('zsm', 21, 15).spot('qjx', 16, 12).spot('board', 6, 13);
   b.exit(15, 25, 7, 1, 'world', PLACES.dukou.x, PLACES.dukou.y + 1);
   b.exit(36, 11, 2, 3, 'world', PLACES.dukou.x + 3, PLACES.dukou.y + 1);
-  return b.done({ name: '渡口鎮', music: 'market', field: 'town' });
+  return b.done({ name: '渡口鎮', music: 'town', field: 'town' });
 }
 
 function liuli() {
@@ -198,7 +198,7 @@ function liuli() {
   b.o('peach', 7, 16).o('peach', 24, 14).o('bamboo', 26, 5).o('stele', 12, 15).o('house', 24, 19);
   b.spot('su', 19, 9).spot('feng', 9, 16).spot('tan', 22, 12).spot('start', 15, 19).spot('xu', 21, 19).spot('ty', 17, 9);
   b.exit(13, 21, 5, 1, 'world', PLACES.liuli.x, PLACES.liuli.y + 1);
-  return b.done({ name: '琉璃仙境', music: 'canal', field: 'forest' });
+  return b.done({ name: '琉璃仙境', music: 'liuli', field: 'forest' });
 }
 
 function kuangren() {
@@ -209,7 +209,7 @@ function kuangren() {
   b.road(14, 13, 14, 19, ',', true);
   b.spot('hb', 14, 11).spot('start', 14, 17).spot('ljbh', 20, 14).spot('lsk', 7, 10);
   b.exit(12, 19, 5, 1, 'world', PLACES.kuangren.x, PLACES.kuangren.y + 1);
-  return b.done({ name: '狂人台', music: 'frontier', field: 'field' });
+  return b.done({ name: '狂人台', music: 'kuangren', field: 'field' });
 }
 
 function tianyu() {
@@ -220,7 +220,7 @@ function tianyu() {
   b.clear(13, 12, 7, 12);
   b.spot('ljs', 16, 8).spot('zf', 18, 7).spot('jhl', 13, 9).spot('wgt', 19, 10).spot('sgcx', 13, 15).spot('start', 16, 21).spot('fire', 23, 17).spot('ytl', 8, 16).spot('dfgx', 26, 18);
   b.exit(14, 23, 5, 1, 'world', PLACES.tianyu.x, PLACES.tianyu.y + 1);
-  return b.done({ name: '天宇山・紅雲居', music: 'mountain', field: 'temple' });
+  return b.done({ name: '天宇山・紅雲居', music: 'tianyu', field: 'temple' });
 }
 
 function yinjie() {
@@ -233,7 +233,7 @@ function yinjie() {
   b.o('grave', 9, 15).o('grave', 7, 12).o('cave', 17, 10).o('campfire', 22, 6);
   b.spot('start', 17, 23).spot('f1', 9, 17).spot('f2', 8, 9).spot('f3', 17, 6).spot('f4', 26, 11).spot('boss', 17, 12).spot('lwx', 21, 21).spot('ytl', 25, 15).spot('chest', 5, 11);
   b.exit(15, 25, 5, 1, 'world', PLACES.yinjie.x, PLACES.yinjie.y + 1);
-  return b.done({ name: '陰界幽谷', music: 'road3', field: 'cave', dark: 0.25 });
+  return b.done({ name: '陰界幽谷', music: 'yinjie', field: 'cave', dark: 0.25 });
 }
 
 function moyu() {
@@ -244,7 +244,7 @@ function moyu() {
   b.o('demongate', 16, 5).o('grave', 10, 15).o('grave', 22, 15).o('deadtree', 6, 8).o('deadtree', 25, 9);
   b.spot('start', 16, 21).spot('f1', 16, 17).spot('f2', 12, 12).spot('boss', 16, 8).spot('yys', 20, 19).spot('yxc', 11, 20);
   b.exit(14, 23, 5, 1, 'world', PLACES.moyu.x, PLACES.moyu.y + 1);
-  return b.done({ name: '魔域・鬼王之境', music: 'fortress', field: 'cursed', dark: 0.12 });
+  return b.done({ name: '魔域・鬼王之境', music: 'moyu', field: 'cursed', dark: 0.12 });
 }
 
 function beiwulin() {
@@ -254,7 +254,7 @@ function beiwulin() {
   b.o('citygate', 16, 19).o('temple', 16, 6).o('house', 9, 9).o('house', 23, 9).o('rack', 10, 14).o('rack', 22, 14).o('lantern', 7, 5).o('lantern', 25, 5).o('stele', 16, 12);
   b.spot('start', 16, 21).spot('f1', 16, 15).spot('boss', 16, 8).spot('lsk', 12, 21).spot('qlr', 21, 21).spot('ty', 12, 16);
   b.exit(14, 23, 5, 1, 'world', PLACES.beiwulin.x, PLACES.beiwulin.y + 1);
-  return b.done({ name: '北武林・至尊殿', music: 'capital', field: 'fortress' });
+  return b.done({ name: '北武林・至尊殿', music: 'beiwulin', field: 'fortress' });
 }
 
 function changcheng() {
@@ -265,7 +265,7 @@ function changcheng() {
   b.clear(14, 5, 7, 21, '=');
   b.spot('start', 17, 23).spot('f1', 17, 18).spot('f2', 17, 12).spot('boss', 17, 7).spot('boss2', 17, 5);
   b.exit(15, 25, 5, 1, 'world', PLACES.changcheng.x, PLACES.changcheng.y + 1);
-  return b.done({ name: '時空長城', music: 'fortress', field: 'fortress' });
+  return b.done({ name: '時空長城', music: 'changcheng', field: 'fortress' });
 }
 
 function wuxiang() {

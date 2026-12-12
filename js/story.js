@@ -611,7 +611,7 @@ export function canEnter(g, id) {
   return true;
 }
 export function musicFor(map) {
-  if (map === 'xipeng' && F().pro_dark) return 'prologue';
+  if (map === 'xipeng' && F().pro_dark && !F().pro_done) return 'prologue';
   return null;
 }
 export function objectives(g) {

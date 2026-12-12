@@ -6,7 +6,7 @@ The story is original. All text is in Traditional Chinese.
 
 This is an unofficial fan work. The 霹靂 characters belong to 霹靂國際多媒體 (黃強華・黃文擇) and the 天宇 characters to 天宇布袋戲
 (黃文耀). The sprites, tiles and buildings were generated with [PixelLab](https://pixellab.ai) from text descriptions; they are
-not official art. See [CREDITS.md](CREDITS.md).
+not official art. The music is an original score, also made with PixelLab. See [CREDITS.md](CREDITS.md).
 
 **Play:** https://ywchen0711.github.io/puppet-jianghu/
 
@@ -95,5 +95,6 @@ python tools/build_assets.py      # pack C:/PiliRoster and C:/TianyuRoster sprit
 python tools/build_tiles.py       # tileset corner maps -> js/data_tiles.js
 python tools/sizes.py             # per-character draw scale so everyone stands the same size -> js/data_sizes.js
 python tools/fonts.py             # re-subset the font after changing text (needs raw/font/*.otf)
+python tools/music_install.py      # chosen PixelLab loop takes -> assets/music/*.mp3 + loops.json
 node tools/story.mjs              # autopilot through the whole story in headless Chrome
 ```

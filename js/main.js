@@ -101,7 +101,7 @@ export const game = {
     this.battle = b;
     this.mode = b;
     hud('');
-    music(opts.music || (opts.enemies.some((e) => e.boss) ? (opts.final ? 'final' : 'boss') : 'boss2'));
+    music(opts.music || (opts.enemies.some((e) => e.boss) ? (opts.final ? 'final' : 'boss') : 'battle'));
     await fade(false, 250);
     let r = await b.run();
     while (r === 'lose' && !opts.canLose) {

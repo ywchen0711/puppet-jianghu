@@ -18,27 +18,32 @@ Every sprite, tile and building was generated with [PixelLab](https://pixellab.a
 forest highlands, cursed ground, wooden floor) and 29 map objects (the puppet stage, houses, inn, temple, pagoda, gates,
 trees, props). None of it is official art.
 
-## Music (attribution required for the CC-BY tracks)
+## Music
 
-The same cuts used by [天宇江湖路](https://ywchen0711.github.io/tianyu-roads/) (first 146 seconds, loudness-normalised,
-96 kbps MP3).
+An original score made for this game with PixelLab's music generator (<https://pixellab.ai>), from written descriptions of
+each scene: 北管 gongs and drums, suona, erhu, dizi, pipa and guzheng with orchestra, and the electric-guitar-and-orchestra
+sound of 布袋戲 fight scenes for the battles. Each piece was then remade by PixelLab as a seamless loop; the game plays the
+intro once and repeats the loop (the ending is heard in the Music Gallery). Re-encoded to 128 kb/s MP3
+(`tools/music_install.py`); loop points in `assets/music/loops.json`.
 
-| File | Where it plays | Title | Author | Licence | Source |
-|---|---|---|---|---|---|
-| `title.mp3` | title screen | "Moonlit Lullaby for the Lost" | Tsorthan Grove | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | <https://opengameart.org/content/moonlit-lullaby-for-the-lost> |
-| `prologue.mp3` | the prologue night at 戲棚村 | "Vampire's Piano" | TAD | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | <https://opengameart.org/content/vampires-piano> |
-| `mountain.mp3` | 戲棚村, 天宇山 | "At Rest" | Kevin MacLeod (incompetech.com) | [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) | <https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100748> |
-| `market.mp3` | 渡口鎮 | "Weird Shop" | migfus20 | [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) | <https://opengameart.org/content/weird-shop-gypsy-guitar> |
-| `canal.mp3` | 琉璃仙境 | "Reflections Upon the Black Mirror" | Hitctrl | [CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/) | <https://opengameart.org/content/reflections-upon-the-black-mirror> |
-| `frontier.mp3` | 狂人台 | "Castle of Athanasius" | spenceryk99 (Spencer Y.K.) | [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) | <https://opengameart.org/content/castle-of-athanasius> |
-| `capital.mp3` | 北武林 | "Sinfonia Number 5" | Kevin MacLeod (incompetech.com) | [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) | <https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100673> |
-| `fortress.mp3` | 魔域, 時空長城 | "Land of Misdeeds" | Jonathan Shaw (InspectorJ, www.jshaw.co.uk) | [CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/) | <https://opengameart.org/content/land-of-misdeeds-rpg-orchestral-essentials-evil-music> |
-| `road3.mp3` | 陰界幽谷 | "Crypt" | Machine | [CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/) | <https://opengameart.org/content/crypt> |
-| `boss.mp3` | boss fights | "Obliteration" | Kevin MacLeod (incompetech.com) | [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) | <https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700042> |
-| `boss2.mp3` | battles | "(Blood) Stained Glass" | FoxSynergy | [CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/) | <https://opengameart.org/content/blood-stained-glass> |
-| `final.mp3` | 無相戲台 and the last battles | "Final Count" | Kevin MacLeod (incompetech.com) | [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) | <https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100657> |
-| `ending.mp3` | the ending | "Long Road Ahead" | Kevin MacLeod (incompetech.com) | [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) | <https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100588> |
-| `road1.mp3` | the world map | "Clash Defiant" | Kevin MacLeod (incompetech.com) | [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) | <https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600003> |
+| File | Where it plays | Title | Loop |
+|---|---|---|---|
+| `title.mp3` | title screen | 掌中江湖 | 55.3–191.0 s |
+| `prologue.mp3` | 戲棚村 on the night of the show | 中秋夜 | 46.1–128.9 s |
+| `village.mp3` | 戲棚村 | 戲棚村 | 53.1–151.1 s |
+| `town.mp3` | 渡口鎮 | 渡口鎮 | 53.6–135.0 s |
+| `liuli.mp3` | 琉璃仙境 | 琉璃仙境 | 50.7–146.7 s |
+| `kuangren.mp3` | 狂人台 | 狂人台 | 45.3–118.0 s |
+| `tianyu.mp3` | 天宇山・紅雲居 | 紅雲居 | 49.9–144.6 s |
+| `yinjie.mp3` | 陰界幽谷 | 陰界幽谷 | 50.3–175.1 s |
+| `moyu.mp3` | 魔域 | 魔域 | 54.5–165.7 s |
+| `beiwulin.mp3` | 北武林 | 北武林 | 52.9–142.2 s |
+| `changcheng.mp3` | 時空長城 | 時空長城 | 55.0–144.8 s |
+| `world.mp3` | the world map | 雙界行 | 65.8–160.7 s |
+| `battle.mp3` | battles | 交鋒 | 52.4–151.1 s |
+| `boss.mp3` | boss battles | 強敵 | 55.0–155.6 s |
+| `final.mp3` | 無相戲台 and the last battles | 斷弦 | 68.1–189.7 s |
+| `ending.mp3` | the ending | 曲終人未散 | once |
 
 ## Font
 
