@@ -15,8 +15,8 @@
 
 Every sprite, tile and building was generated with [PixelLab](https://pixellab.ai) from text descriptions: the characters
 (the two rosters above plus the hero, 弦伯, 斷弦人 and three villagers), six Wang terrain tilesets (river, road, flagstones,
-forest highlands, cursed ground, wooden floor) and 29 map objects (the puppet stage, houses, inn, temple, pagoda, gates,
-trees, props). None of it is official art.
+forest highlands, cursed ground, wooden floor) and 44 map objects (the puppet stage, houses, shops, inn, teahouse, forge, temple, pagoda, gates,
+courtyard walls, fences, boats, trees, props; the wall pieces were cut from a generated wall and tidied by hand). None of it is official art.
 
 ## Music
 

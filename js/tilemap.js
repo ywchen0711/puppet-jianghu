@@ -21,6 +21,10 @@ export const OBJDEF = {
   bridge: { w: 4, h: 1, floor: true, walk: true }, boulder: { w: 1, h: 1 }, lantern: { w: 1, h: 1 }, well: { w: 2, h: 1 },
   stall: { w: 2, h: 1 }, stele: { w: 1, h: 1 }, paifang: { w: 5, h: 1, gap: 1 }, rack: { w: 2, h: 1 }, campfire: { w: 1, h: 1 },
   teatable: { w: 2, h: 1 }, fortwall: { w: 5, h: 2 }, grave: { w: 1, h: 1 }, pavilion: { w: 3, h: 2 }, leitai: { w: 4, h: 2 },
+  shop: { w: 3, h: 2 }, house2: { w: 3, h: 2 }, teahouse: { w: 4, h: 3 }, smithy: { w: 3, h: 2 }, market: { w: 3, h: 1 },
+  crates: { w: 2, h: 1 }, cart: { w: 2, h: 1 }, lion: { w: 1, h: 1 }, banner: { w: 1, h: 1 }, garden: { w: 3, h: 2 },
+  flowerpot: { w: 1, h: 1 }, boat: { w: 2, h: 1, floor: true }, wall: { w: 1, h: 1 }, wallv: { w: 1, h: 1 }, wallve: { w: 1, h: 1 }, wallp: { w: 1, h: 1 }, wallw: { w: 1, h: 1 },
+  fence: { w: 1, h: 1 }, rampart: { w: 1, h: 1 }, tower: { w: 1, h: 1 },
 };
 
 // how each terrain is drawn: [tileset, role] where role is the corner letter for that terrain
@@ -136,9 +140,12 @@ export function preloadTiles() {
 export function drawObj(ctx, o, ox = 0, oy = 0) {
   const im = ready(objUrl(o.o));
   if (!im) return;
-  const x = o.x * T + T / 2 + ox, y = (o.y + 1) * T + oy;
+  const d = OBJDEF[o.o];
+  // even-width footprints span x .. x+1 around the anchor, so their centre is half a cell to the right
+  const half = d && !o.w && d.w % 2 === 0 ? T / 2 : 0;
+  const x = o.x * T + T / 2 + half + ox, y = (o.y + 1) * T + oy;
   const s = o.scale || 1;
   const w = im.width * s, h = im.height * s;
-  const yoff = (OBJDEF[o.o] && OBJDEF[o.o].floor) ? (h / 2 - T / 2) : 0;
+  const yoff = (d && d.floor && o.o === 'bridge') ? (h / 2 - T / 2) : 0;
   ctx.drawImage(im, Math.round(x - w / 2), Math.round(y - h + yoff + (o.dy || 0)), w, h);
 }

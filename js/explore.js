@@ -1,5 +1,5 @@
 // Free exploration: grid movement with smooth steps, NPCs, triggers, click-to-walk.
-import { TileMap, T, drawObj } from './tilemap.js';
+import { TileMap, T, drawObj, OBJDEF } from './tilemap.js';
 import { drawChar } from './sprite.js';
 import { G } from './state.js';
 import { busy } from './ui.js';
@@ -202,7 +202,7 @@ export class Explore {
     const list = [];
     for (const o of this.map.objects) {
       if (o.hidden && !(G.s && G.s.flags['show_' + o.place])) continue;
-      if (o.o === 'bridge') { drawObj(ctx, o); continue; }
+      if (OBJDEF[o.o] && OBJDEF[o.o].floor) { drawObj(ctx, o); continue; } // lies on the ground, under everyone
       if (o.cond && !o.cond()) continue;
       list.push({ y: (o.y + 1) * T - 2, o });
     }

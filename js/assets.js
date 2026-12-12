@@ -22,7 +22,9 @@ export function loadAll(urls) { return Promise.all(urls.map(load)); }
 
 export const OBJ = ['stage', 'house', 'inn', 'temple', 'pagoda', 'pine', 'peach', 'bamboo', 'cave', 'citygate', 'demongate',
   'chest', 'bridge', 'boulder', 'lantern', 'well', 'stall', 'willow', 'deadtree', 'stele', 'paifang', 'rack', 'campfire',
-  'teatable', 'fortwall', 'grave', 'pavilion', 'leitai'];
+  'teatable', 'fortwall', 'grave', 'pavilion', 'leitai',
+  'shop', 'house2', 'teahouse', 'smithy', 'market', 'crates', 'cart', 'lion', 'banner', 'garden', 'flowerpot', 'boat',
+  'wall', 'wallv', 'wallve', 'wallp', 'wallw', 'fence', 'rampart', 'tower'];
 export const objUrl = (n) => `assets/obj/${n}.png`;
 export const charUrl = (k) => `assets/chars/${k}.png`;
 export const TILESETS_LIST = ['water', 'road', 'stone', 'mountain', 'cursed', 'wood'];

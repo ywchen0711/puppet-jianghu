@@ -185,22 +185,22 @@ export function npcs(g, map) {
   }
   if (map === 'dukou') {
     add({ id: 'zsm', key: 't_zangshenmi2', ...xy(spot('dukou', 'zsm')), dir: 'w', mark: '?', talk: zsmTalk });
-    add({ id: 'innk', key: 'v_keeper', x: 12, y: 10, dir: 's', talk: inn });
-    add({ id: 'shopa', key: 'v_aunt', x: 10, y: 16, dir: 'n', talk: (g) => shop(g, ['herb', 'qi', 'tea', 'pill', 'revive']) });
-    add({ id: 'kid', key: 'v_kid', x: 20, y: 18, wander: 3, talk: async () => { await say('v_kid', '我看到一個戴墨鏡的伯伯，賣東西都要收錢，連講話也要錢！'); } });
+    add({ id: 'innk', key: 'v_keeper', ...xy(spot('dukou', 'inn')), dir: 's', talk: inn });
+    add({ id: 'shopa', key: 'v_aunt', ...xy(spot('dukou', 'shop')), dir: 's', talk: (g) => shop(g, ['herb', 'qi', 'tea', 'pill', 'revive']) });
+    add({ id: 'kid', key: 'v_kid', ...xy(spot('dukou', 'kid')), wander: 3, talk: async () => { await say('v_kid', '我看到一個戴墨鏡的伯伯，賣東西都要收錢，連講話也要錢！'); } });
     // 擂台
-    add({ id: 'yhh', key: 't_yihaohan2', x: 25, y: 16, dir: 's', mark: '!', talk: leitai });
-    add(recruitNpc('hplz', 't_haipailangzi', 30, 12, { dir: 'w',
+    add({ id: 'yhh', key: 't_yihaohan2', ...xy(spot('dukou', 'leitai')), dir: 's', mark: '!', talk: leitai });
+    add(recruitNpc('hplz', 't_haipailangzi', ...arr(spot('dukou', 'pier')), { dir: 'w',
       lines: ['董爺我在這碼頭等船，等了三天。', '要我陪你走一趟？可以——董爺的排場，一千兩。'],
       cost: 1000, poor: '連一千兩都拿不出來？下次帶夠了再來。', after: ['好！錢收了，董爺就是你的人。冷笑天，走！'] }));
-    add(recruitNpc('ztb', 't_zaotianbi', 14, 9, { lines: ['一揮長虹造天筆，十三儒俠之首。', '夜讀五車書，也該出門走走。不過——儒俠的筆，可不白借。'], cost: 500, poor: '五百兩都沒有？那就先讀書吧。', after: ['滿天神字，隨你差遣。'] }));
-    add(talker('shendie', 't_shendie', 6, 12, ['（神蝶靜靜地看著水面）', '兩個世界疊在一起，像兩隻蝶的翅膀。總有一天要分開的。']));
-    add(talker('yinhexing', 't_yinhexing', 27, 21, ['我遊歷銀河三千年，一生從未動殺。', '少年，你身上有一條看不見的絲線。是誰在牽著你呢？']));
-    add(recruitNpc('qsy', 't_qianshaoyi', 8, 20, { lines: ['花煙一口，天下我有。', '想找人作伴？先陪我過兩招，看你夠不夠格聞我的花香。'], duel: { lv: 5 }, after: ['不錯，不錯。千少一九九九，陪你走一遭。'] }));
-    add(recruitNpc('taiyang', 't_taiyangjiao', 23, 19, { lines: ['我太陽角，出拳最犀利！', '你也是練武的？來來來，比一場！'], duel: { lv: 3 }, after: ['痛快！我跟你走！'] }));
-    add(recruitNpc('lengaozhen', 't_lengaozhen', 4, 9, { cond: () => bells() >= 1, notYet: ['劍車未到，不出劍。', '（似乎要等你闖出點名號再來）'],
+    add(recruitNpc('ztb', 't_zaotianbi', ...arr(spot('dukou', 'ztb')), { lines: ['一揮長虹造天筆，十三儒俠之首。', '夜讀五車書，也該出門走走。不過——儒俠的筆，可不白借。'], cost: 500, poor: '五百兩都沒有？那就先讀書吧。', after: ['滿天神字，隨你差遣。'] }));
+    add(talker('shendie', 't_shendie', ...arr(spot('dukou', 'shendie')), ['（神蝶靜靜地看著水面）', '兩個世界疊在一起，像兩隻蝶的翅膀。總有一天要分開的。']));
+    add(talker('yinhexing', 't_yinhexing', ...arr(spot('dukou', 'yhx')), ['我遊歷銀河三千年，一生從未動殺。', '少年，你身上有一條看不見的絲線。是誰在牽著你呢？']));
+    add(recruitNpc('qsy', 't_qianshaoyi', ...arr(spot('dukou', 'qsy')), { lines: ['花煙一口，天下我有。', '想找人作伴？先陪我過兩招，看你夠不夠格聞我的花香。'], duel: { lv: 5 }, after: ['不錯，不錯。千少一九九九，陪你走一遭。'] }));
+    add(recruitNpc('taiyang', 't_taiyangjiao', ...arr(spot('dukou', 'taiyang')), { lines: ['我太陽角，出拳最犀利！', '你也是練武的？來來來，比一場！'], duel: { lv: 3 }, after: ['痛快！我跟你走！'] }));
+    add(recruitNpc('lengaozhen', 't_lengaozhen', ...arr(spot('dukou', 'board')), { cond: () => bells() >= 1, notYet: ['劍車未到，不出劍。', '（似乎要等你闖出點名號再來）'],
       lines: ['聽說你拿到了戲魂鈴。', '魚尾長劍，只跟值得的人走。'], ask: '冷大俠，同行吧！', after: ['……好。'] }));
-    if (f.all_bells && !f.final_open) add({ id: 'zsm_f', key: 't_zangshenmi2', x: 18, y: 20, dir: 'n', mark: '!', talk: finalCall });
+    if (f.all_bells && !f.final_open) add({ id: 'zsm_f', key: 't_zangshenmi2', ...xy(spot('dukou', 'zsmf')), dir: 'n', mark: '!', talk: finalCall });
   }
   if (map === 'liuli') {
     add({ id: 'su', key: 'p_suhuanzhen', ...xy(spot('liuli', 'su')), mark: has('p_suhuanzhen') ? null : '!', talk: suTalk });
@@ -234,17 +234,17 @@ export function npcs(g, map) {
       lines: ['怒雨飛龍，上官殘心。父親要我跟著你。', '我不喜歡說話。劍，會替我說。'], ask: '走吧。' }));
     add(recruitNpc('wds', 't_wudaosheng', ...arr(spot('tianyu', 'fire')), { dir: 'w',
       lines: ['一生一愛一字刀。風翼悟刀生。', '想帶我下山？我跟我徒弟一起上，你們贏了，我們兩個都跟你走。'], duel: { lv: 7, with: ['t_qiaobirenlang'] }, also: ['t_qiaobirenlang'], after: ['刀流大逆轉都被你破了……人狼，收拾刀，下山！'] }));
-    if (!has('t_qiaobirenlang')) add({ id: 'qbrl', key: 't_qiaobirenlang', x: 24, y: 18, dir: 'w', talk: async () => { await say('t_qiaobirenlang', '我師父說了算。'); } });
+    if (!has('t_qiaobirenlang')) add({ id: 'qbrl', key: 't_qiaobirenlang', ...xy(spot('tianyu', 'qbrl')), dir: 'w', talk: async () => { await say('t_qiaobirenlang', '我師父說了算。'); } });
     add(recruitNpc('dfgx', 't_dongfangguxing', ...arr(spot('tianyu', 'dfgx')), { dir: 'w', cond: () => f.ty_done, notYet: ['靜海龍不與陌生人說話。'],
       lines: ['我是東方孤行。孤行慣了。', '……你身邊熱熱鬧鬧的，不知道是什麼滋味。讓我試試。'], ask: '一起熱鬧吧！' }));
     add(recruitNpc('ytl', 't_yitiaolong', ...arr(spot('tianyu', 'ytl')), { cond: () => f.yj4, notYet: ['（這裡本該站著一條龍。聽說他被陰界的人抓走了。）'],
       lines: ['大小通吃一條龍，多謝你在陰界救我一命。', '這條命，就跟著你走一段吧！'], ask: '歡迎！' }));
     add(talker('xiuws', 't_xiuwanshi', 8, 12, ['長生學府之主修萬世。學問，是看不完的戲。']));
-    add(recruitNpc('qdh', 't_qiandaohan', 11, 10, { cond: () => f.ty_done, notYet: ['道聖閉目養神，似乎還不打算理會你。'],
+    add(recruitNpc('qdh', 't_qiandaohan', ...arr(spot('tianyu', 'qdh')), { cond: () => f.ty_done, notYet: ['道聖閉目養神，似乎還不打算理會你。'],
       lines: ['三聖之一，道聖千道寒。', '四象歸一，道法自然。你這一路若需要人斷後，貧道願往。'], ask: '有勞道聖。' }));
-    add(recruitNpc('mh', 't_minghuang', 21, 9, { dir: 'w', lines: ['西嶽數理命皇。梵天命盤算盡天下事，卻算不出你這個「戲外人」。', '讓命盤親自量一量你。'], duel: { lv: 12 }, after: ['命盤轉了三圈，停在你身上。……好，本皇隨你走。'] }));
-    if (!f.cleared) add(talker('tianh', 't_tianhuang', 26, 13, ['中嶽天皇。人稱「不敗」。', '你若贏了斷弦人，再來找本皇一戰。'], { title: '五皇最強' }));
-    else add(recruitNpc('tianh', 't_tianhuang', 26, 13, { dir: 'w', lines: ['斷弦人也敗在你手上了。', '那就來吧——讓本皇看看，「不敗」二字還保不保得住。'], duel: { lv: 30, off: 4, with: ['t_guhuang', 't_dihuang'] }, after: ['……不敗，今日敗了。痛快。本皇隨你遊歷雙界。'] }));
+    add(recruitNpc('mh', 't_minghuang', ...arr(spot('tianyu', 'mh')), { dir: 'w', lines: ['西嶽數理命皇。梵天命盤算盡天下事，卻算不出你這個「戲外人」。', '讓命盤親自量一量你。'], duel: { lv: 12 }, after: ['命盤轉了三圈，停在你身上。……好，本皇隨你走。'] }));
+    if (!f.cleared) add(talker('tianh', 't_tianhuang', ...arr(spot('tianyu', 'tianh')), ['中嶽天皇。人稱「不敗」。', '你若贏了斷弦人，再來找本皇一戰。'], { title: '五皇最強' }));
+    else add(recruitNpc('tianh', 't_tianhuang', ...arr(spot('tianyu', 'tianh')), { dir: 'w', lines: ['斷弦人也敗在你手上了。', '那就來吧——讓本皇看看，「不敗」二字還保不保得住。'], duel: { lv: 30, off: 4, with: ['t_guhuang', 't_dihuang'] }, after: ['……不敗，今日敗了。痛快。本皇隨你遊歷雙界。'] }));
     add(talker('guh', 't_guhuang', 5, 14, ['東嶽八世古皇。古皇朝的石磨，磨過多少英雄。']));
     add(talker('linh', 't_linhuang', 27, 19, ['北嶽鱗皇孤獨毒。毒蛇門，是我創的。屠百節那小子，學得不像。']));
     add(talker('dih', 't_dihuang', 9, 19, ['南嶽太陰地皇萬里疆。太陰門的掌力，靜如大地。']));
@@ -273,12 +273,12 @@ export function npcs(g, map) {
       lines: ['人狂刀更狂！亂世狂刀在此！', '你也要去至尊殿？好！一起殺進去——不過先讓我看看你的骨氣！'], duel: { lv: 11 }, after: ['哈！有骨氣！走，殺進至尊殿！'] }));
     add(recruitNpc('qlr', 'p_qiluren', ...arr(spot('beiwulin', 'qlr')), { dir: 'w',
       lines: ['羅網乾坤崎路人。北武林最近不太平。', '歐陽上智又在算計人了。你要對付他，我幫你一把。'], ask: '多謝崎前輩！' }));
-    add(recruitNpc('btf', 'p_bantuofei', 12, 13, { cond: () => f.bw_done, notYet: ['（半駝廢縮在角落，像是在等什麼人。）'],
+    add(recruitNpc('btf', 'p_bantuofei', ...arr(spot('beiwulin', 'btf')), { cond: () => f.bw_done, notYet: ['（半駝廢縮在角落，像是在等什麼人。）'],
       lines: ['巧手神龍半駝廢，天虎八將之一。', '至尊殿的事，我都看見了。你們需要一個巧手的人。'], ask: '歡迎！' }));
     if (!f.bw1) add(foe('bw1', 'beiwulin', 'f1', 'p_feifangongzi', async (g) => g.fight({ enemies: [E('p_feifangongzi', lvAt(13)), E('p_taihuangjun', lvAt(13)), P('t_guantianying', lvAt(12))], field: 'fortress' }), '三教之子非凡公子，請了。無極殿的規矩：活人不出殿。'));
     if (!f.bw_done) add({ id: 'boss', key: 'p_ouyangshangzhi', ...xy(spot('beiwulin', 'boss')), mark: '!', talk: beiwulinBoss });
-    add(talker('wh', 'p_wuhuang', 24, 14, ['集境之主武皇。這鈴，本皇不屑爭。', '但你若拿齊了六鈴，本皇倒想看看，你要怎麼用。']));
-    add(talker('djwz', 'p_diwanggen', 8, 16, ['有根族之主帝王根。千年參氣，養的是耐心。']));
+    add(talker('wh', 'p_wuhuang', ...arr(spot('beiwulin', 'wh')), ['集境之主武皇。這鈴，本皇不屑爭。', '但你若拿齊了六鈴，本皇倒想看看，你要怎麼用。']));
+    add(talker('djwz', 'p_diwanggen', ...arr(spot('beiwulin', 'djwz')), ['有根族之主帝王根。千年參氣，養的是耐心。']));
   }
   if (map === 'changcheng') {
     if (!f.cc1) add(foe('cc1', 'changcheng', 'f1', 't_wuziran', async (g) => g.fight({ enemies: [E('t_wuziran', lvAt(17)), E('t_lanxia', lvAt(18)), E('t_sansetianluo', lvAt(17))], field: 'fortress' }), '號雨神鯉伍紫髯。長城的門，進得來，出不去。'));

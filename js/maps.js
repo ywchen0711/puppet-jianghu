@@ -2,6 +2,8 @@
 // Terrain chars: . grass  , road  = stone  ~ water  ^ highland  % cursed  _ wood
 // Decor chars (block): T pine  P peach  B bamboo  W willow  R boulder  G grave  L lantern(stone)  l lantern(grass)  D dead tree  r boulder(cursed)
 
+import { OBJDEF } from './tilemap.js';
+
 function rng(seed) { let s = seed >>> 0 || 1; return () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) ^ Math.imul(s ^ (s >>> 13), 3266489909)) >>> 0) / 4294967296; }
 function noise2(seed) {
   const r = rng(seed), g = [];
@@ -79,11 +81,24 @@ class B {
   }
   o(name, x, y, extra = {}) {
     this.objects.push({ o: name, x, y, ...extra });
-    const fw = { stage: 5, house: 3, inn: 4, temple: 5, pagoda: 3, cave: 3, citygate: 5, demongate: 5, bridge: 4, well: 2, stall: 2, paifang: 5, rack: 2, teatable: 2, fortwall: 5, pavilion: 3, leitai: 4 }[name] || 1;
-    const fh = { stage: 3, house: 2, inn: 3, temple: 3, pagoda: 2, cave: 2, citygate: 2, demongate: 2, fortwall: 2, pavilion: 2, leitai: 2 }[name] || 1;
-    if (name !== 'bridge') this.clear(x - Math.floor((fw - 1) / 2), y - fh + 1, fw, fh + 1);
+    const d = OBJDEF[name] || { w: 1, h: 1 };
+    const fw = extra.w || d.w, fh = d.h;
+    if (name !== 'bridge' && !d.floor) this.clear(x - Math.floor((fw - 1) / 2), y - fh + 1, fw, fh + 1);
     return this;
   }
+  // the same object at several x on one row, or several y on one column
+  row(name, xs, y, extra) { for (const x of xs) this.o(name, x, y, extra); return this; }
+  col(name, x, ys, extra) { for (const y of ys) this.o(name, x, y, extra); return this; }
+  // a straight wall: east-west runs show their face; north-south runs show the roof cap and end in a face
+  wallH(x0, x1, y, kind = 'wall') {
+    for (let x = x0; x <= x1; x++) {
+      const i = x - x0, end = x === x0 || x === x1;
+      // plaster walls get a post every four tiles and a lattice window between posts
+      this.o(kind === 'wall' && !end ? (i % 4 === 0 ? 'wallp' : i % 4 === 2 && x1 - x0 > 5 ? 'wallw' : 'wall') : kind, x, y);
+    }
+    return this;
+  }
+  wallV(x, y0, y1) { for (let y = y0; y < y1; y++) this.o('wallv', x, y); return this.o('wallve', x, y1); }
   spot(name, x, y) { this.spots[name] = [x, y]; return this; }
   exit(x, y, w, h, to, tx, ty, dir = 's') { this.exits.push({ x, y, w, h, to, tx, ty, dir }); return this; }
   done(extra) { return { w: this.w, h: this.h, rows: this.g.map((r) => r.join('')), objects: this.objects, spots: this.spots, exits: this.exits, ...extra }; }
@@ -149,8 +164,9 @@ function world() {
   }
   // a stone ring at 渡口鎮 and village bits
   b.rect(D.x - 3, D.y - 1, 7, 3, '=');
-  b.o('house', D.x - 4, D.y - 2, { pass: true, scale: 0.8 });
-  b.o('house', D.x + 5, D.y - 1, { pass: true, scale: 0.8 });
+  b.o('house2', D.x - 4, D.y - 1, { pass: true, scale: 0.75 });
+  b.o('shop', D.x + 4, D.y - 1, { pass: true, scale: 0.75 });
+  b.o('boat', 43, 27, { scale: 0.75 });
   for (const [id, p] of Object.entries(PLACES)) {
     b.o(p.icon, p.x, p.y, { place: id, hidden: id === 'wuxiang' });
     b.spot(id, p.x, p.y + 1);
@@ -160,29 +176,56 @@ function world() {
 
 // ---------------- scenes ----------------
 function xipeng() {
+  // a small village laid out on a cross: the stage and its square at the head of the road,
+  // two lanes of houses either side, kitchen gardens, and a bamboo fence along the south edge
   const b = new B(30, 22, 11);
-  b.border('^', 1, 2).scatter('TPB', 0.06);
-  b.rect(9, 6, 13, 5, '=').road(15, 11, 15, 21, ',', true).rect(14, 11, 3, 1, ',');
-  b.o('stage', 15, 5).o('house', 5, 8).o('house', 25, 8).o('house', 6, 15).o('house', 24, 15);
-  b.o('well', 11, 13).o('lantern', 9, 6, { pass: false }).o('lantern', 21, 6).o('peach', 19, 14).o('peach', 3, 12).o('stall', 20, 12);
-  b.clear(13, 17, 5, 5).set(14, 21, ',').set(16, 21, ',');
-  b.spot('stage', 15, 7).spot('start', 15, 16).spot('xianbo', 13, 7).spot('kid', 8, 12).spot('aunt', 22, 11).spot('man', 18, 17);
+  b.border('^', 1, 2);
+  b.rect(9, 6, 13, 5, '=');                       // square in front of the stage
+  b.rect(14, 11, 3, 11, ',');                     // main road to the south gate
+  b.rect(4, 12, 23, 1, ',').rect(4, 18, 23, 1, ','); // the two lanes
+  b.rect(6, 10, 1, 2, ',').rect(24, 10, 1, 2, ',').rect(6, 17, 1, 1, ',').rect(24, 17, 1, 1, ','); // doorsteps
+  b.o('stage', 15, 5);
+  b.row('peach', [11, 19], 4).row('lantern', [9, 21], 6);
+  b.row('pine', [3, 6, 9, 21, 24, 27], 5);
+  b.o('house2', 6, 9).o('house2', 24, 9).o('house2', 6, 16).o('shop', 24, 16);
+  b.o('garden', 10, 16).o('garden', 20, 16);
+  b.o('well', 11, 14).o('stall', 19, 14).o('crates', 27, 14);
+  b.row('lantern', [13, 17], 15).row('flowerpot', [5, 7], 10);
+  b.wallH(2, 12, 20, 'fence').wallH(18, 27, 20, 'fence');
+  b.row('bamboo', [2, 3], 14).row('bamboo', [27, 28], 10);
+  b.spot('stage', 15, 7).spot('start', 15, 17).spot('xianbo', 13, 7).spot('kid', 9, 13).spot('aunt', 6, 11).spot('man', 21, 14);
   b.exit(13, 21, 5, 1, 'world', PLACES.xipeng.x, PLACES.xipeng.y + 1);
   return b.done({ name: '戲棚村', music: 'village', field: 'field' });
 }
 
 function dukou() {
+  // a river port: one street runs east to the bridge and the boats, the main street runs south through the
+  // gateway; shops face the street, the inn faces the square, homes and gardens sit behind the market
   const b = new B(38, 26, 23);
-  b.border('^', 1, 1).scatter('TWP', 0.04);
+  b.border('^', 1, 1);
   b.path([[33, 0], [34, 8], [33, 16], [34, 26]], '~', 4, 1);
-  b.rect(8, 9, 22, 8, '=');
-  b.road(18, 17, 18, 25, ',', true).road(4, 13, 8, 13).road(29, 12, 31, 12);
-  b.o('inn', 12, 8).o('house', 24, 7).o('house', 5, 19).o('house', 28, 21).o('house', 9, 22);
-  b.o('stall', 10, 15).o('stall', 15, 15).o('well', 21, 13).o('leitai', 25, 15).o('paifang', 18, 21);
-  b.o('lantern', 8, 9).o('lantern', 29, 9).o('willow', 31, 5).o('willow', 31, 19).o('bridge', 33, 12, { w: 6 });
-  b.clear(15, 18, 7, 8, null);
-  b.spot('start', 18, 18).spot('inn', 12, 9).spot('shop', 10, 16).spot('shop2', 15, 16).spot('leitai', 25, 16).spot('pier', 30, 12)
-    .spot('zsm', 21, 15).spot('qjx', 16, 12).spot('board', 6, 13);
+  b.rect(2, 11, 30, 2, ',');                      // the east-west street, out to the bridge
+  b.rect(13, 10, 11, 7, '=');                     // the square
+  b.rect(17, 17, 3, 9, ',');                      // main street south
+  b.rect(7, 13, 2, 11, ',').rect(3, 20, 10, 1, ','); // lane to the homes
+  b.wallH(3, 29, 4);                              // the town wall behind the shops
+  b.row('pine', [5, 11, 17, 23, 29], 2);
+  // north side of the street
+  b.o('shop', 5, 9).o('house2', 9, 9).o('smithy', 13, 9).o('inn', 18, 9).o('teahouse', 24, 9).o('crates', 28, 9);
+  // market and homes, south-west
+  b.o('market', 5, 14).o('market', 11, 14);
+  b.o('house2', 5, 19).o('house2', 11, 19).o('garden', 5, 23).o('garden', 11, 23).o('cart', 14, 18);
+  // the square
+  b.o('well', 14, 15).row('lantern', [13, 23], 10).row('flowerpot', [13, 23], 16);
+  // the 擂台, south-east
+  b.o('leitai', 26, 17).row('banner', [24, 29], 17).o('rack', 27, 20);
+  // main street and gateway
+  b.o('paifang', 18, 21).row('lantern', [16, 20], 18).row('pine', [15, 21], 23);
+  // riverside
+  b.col('willow', 30, [6, 16, 20, 24]).o('bridge', 33, 12, { w: 6 }).o('boat', 33, 7).o('boat', 32, 18);
+  b.spot('start', 18, 18).spot('inn', 19, 10).spot('shop', 5, 15).spot('shop2', 11, 15).spot('leitai', 26, 18).spot('pier', 30, 13)
+    .spot('zsm', 21, 14).spot('qjx', 16, 12).spot('board', 3, 12).spot('kid', 18, 19).spot('ztb', 22, 10).spot('shendie', 29, 22)
+    .spot('yhx', 14, 21).spot('qsy', 8, 21).spot('taiyang', 23, 19).spot('zsmf', 18, 20);
   b.exit(15, 25, 7, 1, 'world', PLACES.dukou.x, PLACES.dukou.y + 1);
   b.exit(36, 11, 2, 3, 'world', PLACES.dukou.x + 3, PLACES.dukou.y + 1);
   return b.done({ name: '渡口鎮', music: 'town', field: 'town' });
@@ -213,12 +256,20 @@ function kuangren() {
 }
 
 function tianyu() {
+  // a walled temple court: the hall at the top, a pagoda either side, a gate with stone lions,
+  // and a straight stone path down the mountain lined with banners and pines
   const b = new B(32, 24, 53);
-  b.border('^', 1, 3).scatter('TTB', 0.1);
-  b.rect(10, 6, 13, 6, '=').road(16, 12, 16, 23, '=', true);
-  b.o('temple', 16, 5).o('pagoda', 6, 9).o('pagoda', 26, 9).o('stele', 12, 13).o('stele', 20, 13).o('lantern', 10, 7).o('lantern', 22, 7).o('campfire', 24, 16);
-  b.clear(13, 12, 7, 12);
-  b.spot('ljs', 16, 8).spot('zf', 18, 7).spot('jhl', 13, 9).spot('wgt', 19, 10).spot('sgcx', 13, 15).spot('start', 16, 21).spot('fire', 23, 17).spot('ytl', 8, 16).spot('dfgx', 26, 18);
+  b.border('^', 1, 3);
+  b.rect(7, 5, 19, 8, '=');                       // the court
+  b.rect(15, 13, 3, 11, '=');                     // the path
+  b.o('temple', 16, 5);
+  b.wallH(6, 26, 2).col('wallv', 6, [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]).col('wallv', 26, [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  b.wallH(6, 14, 13).wallH(18, 26, 13).row('lion', [14, 18], 14);
+  b.o('pagoda', 9, 8).o('pagoda', 23, 8).row('lantern', [12, 20], 6).row('stele', [9, 23], 11).row('flowerpot', [14, 18], 11);
+  b.col('banner', 13, [16, 19]).col('banner', 19, [16, 19]);
+  b.col('pine', 10, [15, 18, 21]).col('pine', 22, [15, 18, 21]).o('campfire', 24, 16);
+  b.spot('ljs', 16, 8).spot('zf', 18, 7).spot('jhl', 13, 9).spot('wgt', 19, 10).spot('sgcx', 14, 16).spot('start', 16, 21).spot('fire', 23, 17)
+    .spot('ytl', 8, 16).spot('dfgx', 26, 18).spot('qbrl', 24, 19).spot('qdh', 11, 10).spot('mh', 21, 9).spot('tianh', 25, 15);
   b.exit(14, 23, 5, 1, 'world', PLACES.tianyu.x, PLACES.tianyu.y + 1);
   return b.done({ name: '天宇山・紅雲居', music: 'tianyu', field: 'temple' });
 }
@@ -231,7 +282,7 @@ function yinjie() {
   b.scatter('rGD', 0.08, null, '%');
   b.clear(15, 20, 5, 6).clear(14, 10, 7, 5);
   b.o('grave', 9, 15).o('grave', 7, 12).o('cave', 17, 10).o('campfire', 22, 6);
-  b.spot('start', 17, 23).spot('f1', 9, 17).spot('f2', 8, 9).spot('f3', 17, 6).spot('f4', 26, 11).spot('boss', 17, 12).spot('lwx', 21, 21).spot('ytl', 25, 15).spot('chest', 5, 11);
+  b.spot('start', 17, 23).spot('f1', 9, 17).spot('f2', 8, 9).spot('f3', 17, 6).spot('f4', 26, 11).spot('boss', 17, 12).spot('lwx', 19, 21).spot('ytl', 25, 15).spot('chest', 5, 11);
   b.exit(15, 25, 5, 1, 'world', PLACES.yinjie.x, PLACES.yinjie.y + 1);
   return b.done({ name: '陰界幽谷', music: 'yinjie', field: 'cave', dark: 0.25 });
 }
@@ -248,11 +299,22 @@ function moyu() {
 }
 
 function beiwulin() {
+  // a palace city: a rampart with the gate, a processional way lined with banners up to 至尊殿,
+  // side halls and an armoury left and right, all inside palace walls
   const b = new B(32, 24, 97);
-  b.border('^', 1, 2).scatter('TW', 0.05);
-  b.rect(6, 4, 21, 15, '=').road(16, 19, 16, 23, ',', true);
-  b.o('citygate', 16, 19).o('temple', 16, 6).o('house', 9, 9).o('house', 23, 9).o('rack', 10, 14).o('rack', 22, 14).o('lantern', 7, 5).o('lantern', 25, 5).o('stele', 16, 12);
-  b.spot('start', 16, 21).spot('f1', 16, 15).spot('boss', 16, 8).spot('lsk', 12, 21).spot('qlr', 21, 21).spot('ty', 12, 16);
+  b.border('^', 1, 2);
+  b.rect(4, 4, 25, 14, '=');                      // the palace ground
+  b.rect(15, 19, 3, 5, ',');                      // road in
+  b.wallH(3, 29, 3);
+  b.col('wallv', 3, [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]).col('wallv', 29, [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]);
+  b.wallH(3, 13, 18, 'rampart').wallH(19, 29, 18, 'rampart').row('tower', [3, 29], 18).o('citygate', 16, 18);
+  b.o('temple', 16, 6).row('lion', [13, 19], 7).row('lantern', [11, 21], 5);
+  b.o('house2', 8, 9).o('house2', 24, 9).o('smithy', 8, 14).o('house2', 24, 14);
+  b.col('banner', 13, [10, 13, 16]).col('banner', 19, [10, 13, 16]);
+  b.o('rack', 9, 16).o('rack', 22, 16).row('flowerpot', [5, 27], 5);
+  b.row('willow', [5, 9, 23, 27], 21);
+  b.spot('start', 16, 21).spot('f1', 16, 15).spot('boss', 16, 8).spot('lsk', 12, 21).spot('qlr', 21, 21).spot('ty', 12, 16)
+    .spot('btf', 12, 13).spot('wh', 22, 15).spot('djwz', 8, 16);
   b.exit(14, 23, 5, 1, 'world', PLACES.beiwulin.x, PLACES.beiwulin.y + 1);
   return b.done({ name: '北武林・至尊殿', music: 'beiwulin', field: 'fortress' });
 }
