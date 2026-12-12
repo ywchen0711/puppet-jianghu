@@ -723,7 +723,8 @@ export async function onEnter(g, map) {
   if (map === 'kuilei' && !f.kl_in) { f.kl_in = 1; await narr('傀儡坊。滿地斷線，空氣裡有木屑和血的味道。'); }
   if (map === 'wuxiang' && !f.wx_in) { f.wx_in = 1; await narr('無相戲台。台上沒有燈，只有千萬條垂下來的黑色絲線，在風中輕輕擺動。'); }
 }
-export async function onStep(g, map, x, y) {}
+// returns an async function to run as a script when stepping on (x, y) sets something off, else null
+export function onStep(g, map, x, y) { return null; }
 export function canEnter(g, id) {
   const f = F();
   if (!f.ch1 && id !== 'xipeng' && id !== 'dukou') return '（先去渡口鎮看看吧。）';

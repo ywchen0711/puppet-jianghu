@@ -96,7 +96,9 @@ export const game = {
       // wandering black-string puppets
       return;
     }
-    this.script(() => story.onStep(this, G.s.map, x, y));
+    // only a step that sets off something becomes a script; an ordinary step must not pause the walk for a frame
+    const ev = story.onStep(this, G.s.map, x, y);
+    if (ev) this.script(ev);
   },
   door() {},
 

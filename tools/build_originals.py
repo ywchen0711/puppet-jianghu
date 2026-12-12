@@ -17,6 +17,9 @@ CHARS = {
         'moves': [{'k': 'm1', 'name': '弦劍・一線天', 'fx': 'beam', 'color': '#7fe0ff'},
                   {'k': 'm2', 'name': '迴風斬', 'fx': 'burst', 'color': '#b8f0ff'},
                   {'k': 'm3', 'name': '牽絲・萬象登台', 'fx': 'sound', 'color': '#ffd45a'}],
+        # the template walk lost the sword and shrank the figure; this skeleton walk matches the base pose,
+        # and the south idle (also off-model) is replaced by the base pose itself
+        'alias': {'walk': 'walk_matched'}, 'idle_rot': ['south'],
     },
     'duanxian': {
         'id': '89415092-52cb-403b-b718-d666bd395292', 'name': '斷弦人', 'title': '無相戲主', 'world': '雙界', 'faction': '幕後',
@@ -102,7 +105,7 @@ def main():
             return [Image.open(io.BytesIO(z.read(n[0]))).convert('RGBA')] if n else []
         rows = []
         for name, a, d in ROWS:
-            fr = frames(a, d)
+            fr = rot(d) if a == 'idle' and d in c.get('idle_rot', ()) else frames(c.get('alias', {}).get(a, a), d)
             if not fr and a == 'idle':
                 fr = rot(d)
             if not fr and a == 'walk':
