@@ -121,22 +121,46 @@ export class TileMap {
       if (o.hidden) continue;
       const d = OBJDEF[o.o] || { w: 1, h: 1 };
       if (d.floor || d.walk || NO_SHADOW.has(o.o)) continue;
+      const im = ready(objUrl(o.o));
+      if (!im) continue;
+      const prof = baseProfile(o.o, im);
       const s = o.scale || 1;
-      const w = (o.w || d.w);
       const half = !o.w && d.w % 2 === 0 ? T / 2 : 0;
-      const x = o.x * T + T / 2 + half + 3, y = (o.y + 1) * T - 5 + (o.dy || 0);
+      const cx = o.x * T + T / 2 + half;
+      const left = Math.round(cx - im.width * s / 2), top = Math.round((o.y + 1) * T - im.height * s + (o.dy || 0));
       const tree = TREES.has(o.o);
-      const big = w >= 3 && !tree;
-      const rx = (tree ? 15 : big ? w * T * 0.5 : Math.max(9, w * T * 0.42)) * s;
-      const ry = (tree ? 5 : big ? 9 : 5) * s;
-      if (big && this.terAt(o.x, o.y + 1) === 'grass') {
-        ctx.fillStyle = 'rgba(70,52,30,0.22)';
-        ctx.beginPath(); ctx.ellipse(x - 3, y + 4, rx * 1.12, ry + 7, 0, 0, 7); ctx.fill();
+      if (tree) {
+        // trees: a round pool of shade under the trunk, centred on the trunk's real foot
+        const y = top + prof.foot * s - 2;
+        ctx.fillStyle = 'rgba(0,0,0,0.24)';
+        ctx.beginPath(); ctx.ellipse(cx + 3, y, 15 * s, 5 * s, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = 'rgba(0,0,0,0.12)';
+        ctx.beginPath(); ctx.ellipse(cx + 5, y + 1, 9 * s, 3 * s, 0, 0, 7); ctx.fill();
+        continue;
       }
-      ctx.fillStyle = 'rgba(0,0,0,0.26)';
-      ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, 7); ctx.fill();
-      ctx.fillStyle = 'rgba(0,0,0,0.14)';
-      ctx.beginPath(); ctx.ellipse(x + 2, y + 1, rx * 0.65, ry * 0.6, 0, 0, 7); ctx.fill();
+      // everything else: shade that follows the image's own bottom edge column by column, so it always
+      // touches the base (buildings are drawn at an angle: their base is a slanted line, not the cell's floor)
+      const big = (o.w || d.w) >= 3;
+      const earth = big && this.terAt(o.x, o.y + 1) === 'grass';
+      const len = big ? 6 : 4, shift = big ? 3 : 2;
+      // one band per run of opaque columns, filled once so overlaps don't darken
+      const band = (dx, up, down, color) => {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        for (const run of prof.runs) {
+          const pts = run.map(([c, b]) => [left + c * s + dx, top + b * s]);
+          ctx.moveTo(pts[0][0] - (down > 6 ? 3 : 0), pts[0][1] - up);
+          for (const [x, y] of pts) ctx.lineTo(x, y - up);
+          const [lx, ly] = pts[pts.length - 1];
+          ctx.lineTo(lx + (down > 6 ? 3 : 0), ly - up);
+          for (let i = pts.length - 1; i >= 0; i--) ctx.lineTo(pts[i][0], pts[i][1] + down);
+          ctx.closePath();
+        }
+        ctx.fill();
+      };
+      if (earth) band(0, 3, len + 5, 'rgba(70,52,30,0.20)');
+      band(shift, 3, len, 'rgba(0,0,0,0.24)');
+      band(shift + 1, 0, len + 2, 'rgba(0,0,0,0.10)');
     }
   }
   blit(ctx, ter, corners, px, py, i, j) {
@@ -171,6 +195,33 @@ export function preloadTiles() {
 }
 
 // draw an object at its anchor cell (bottom-centre); returns nothing
+// where an object image actually meets the ground: per column, the lowest opaque pixel. Columns whose lowest
+// pixel is high up (eave tips, branches) are not ground contact and are left out.
+const PROFILES = {};
+function baseProfile(key, im) {
+  if (PROFILES[key]) return PROFILES[key];
+  const W = im.width, H = im.height;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'); g.drawImage(im, 0, 0);
+  const a = g.getImageData(0, 0, W, H).data;
+  const bot = new Int16Array(W).fill(-1);
+  let top = H, foot = 0;
+  for (let x = 0; x < W; x++) for (let y = H - 1; y >= 0; y--) {
+    if (a[(y * W + x) * 4 + 3] > 120) { bot[x] = y + 1; break; }
+  }
+  for (let y = 0; y < H && top === H; y++) for (let x = 0; x < W; x++) if (a[(y * W + x) * 4 + 3] > 120) { top = y; break; }
+  for (const b of bot) foot = Math.max(foot, b);
+  const cut = foot - Math.max(6, (foot - top) * 0.3);
+  const runs = []; let run = null;
+  for (let x = 0; x < W; x++) {
+    const ok = bot[x] >= 0 && bot[x] >= cut;
+    if (ok) { if (!run) runs.push(run = []); if (x % 2 === 0 || x === W - 1 || !ok) run.push([x, bot[x]]); }
+    else if (run) { run.push([x, bot[x - 1]]); run = null; }
+  }
+  if (run && run[run.length - 1][0] !== W) run.push([W, bot[W - 1]]);
+  return (PROFILES[key] = { bot, foot, runs: runs.filter((r) => r.length > 1) });
+}
+
 export function drawObj(ctx, o, ox = 0, oy = 0) {
   const im = ready(objUrl(o.o));
   if (!im) return;
