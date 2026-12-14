@@ -4,12 +4,14 @@ import { drawChar } from './sprite.js';
 import { G } from './state.js';
 import { busy } from './ui.js';
 import { sfx } from './audio.js';
+import { Ambient } from './ambient.js';
 
 const DIRV = { s: [0, 1], n: [0, -1], e: [1, 0], w: [-1, 0] };
 
 export class Explore {
   constructor(id, def, game) {
     this.id = id; this.def = def; this.game = game;
+    this.amb = new Ambient(id);
     this.map = new TileMap(def);
     this.map.render();
     this.time = 0;
@@ -112,6 +114,7 @@ export class Explore {
   // ---- update ----
   update(dt) {
     this.time += dt;
+    this.amb.update(dt, this.cam);
     const p = this.p;
     // distance walked this frame; what is left after reaching a cell carries into the next cell,
     // so walking over many cells moves the same amount every frame (no hitch at each cell)
@@ -235,6 +238,7 @@ export class Explore {
         ctx.strokeText(it.n.mark, c.px, c.py - 50 + bob); ctx.fillText(it.n.mark, c.px, c.py - 50 + bob);
       }
     }
+    this.amb.drawAir(ctx);
     // place names on the world map
     if (this.def.world) {
       ctx.font = 'bold 13px "GenWan", serif'; ctx.textAlign = 'center';
@@ -247,5 +251,6 @@ export class Explore {
     }
     if (this.def.dark) { ctx.fillStyle = `rgba(12,0,24,${this.def.dark})`; ctx.fillRect(cam.x, cam.y, cam.vw, cam.vh); }
     ctx.restore();
+    this.amb.drawScreen(ctx, cw, ch);
   }
 }

@@ -31,6 +31,10 @@ export const OBJDEF = {
   stonetable: { w: 2, h: 1 }, shrine: { w: 1, h: 1 }, moongate: { w: 4, h: 1, gap: 1 }, octpavilion: { w: 3, h: 2 },
 };
 
+// objects that cast no baked shadow: thin wall pieces (their own base reads as ground), flat or tall-thin props
+const NO_SHADOW = new Set(['wall', 'wallp', 'wallw', 'wallv', 'wallve', 'fence', 'rampart', 'tower', 'banner', 'lotus', 'garden']);
+const TREES = new Set(['pine', 'peach', 'bamboo', 'willow', 'plum', 'maple', 'deadtree']);
+
 // how each terrain is drawn: [tileset, role] where role is the corner letter for that terrain
 const DRAW = {
   grass: ['water', 'u'], water: ['water', 'l'], road: ['road', 'l'], stone: ['stone', 'l'], cursed: ['cursed', 'l'],
@@ -106,8 +110,34 @@ export class TileMap {
         this.blit(ctx, k, cs, px, py, i, j);
       }
     }
+    this.groundObjects(ctx);
     this.canvas = c;
     return c;
+  }
+  // baked under every standing object: a soft contact shadow (light from the upper left, so it leans right),
+  // and under buildings a patch of trodden earth so they sit in the ground instead of on it
+  groundObjects(ctx) {
+    for (const o of this.objects) {
+      if (o.hidden) continue;
+      const d = OBJDEF[o.o] || { w: 1, h: 1 };
+      if (d.floor || d.walk || NO_SHADOW.has(o.o)) continue;
+      const s = o.scale || 1;
+      const w = (o.w || d.w);
+      const half = !o.w && d.w % 2 === 0 ? T / 2 : 0;
+      const x = o.x * T + T / 2 + half + 3, y = (o.y + 1) * T - 5 + (o.dy || 0);
+      const tree = TREES.has(o.o);
+      const big = w >= 3 && !tree;
+      const rx = (tree ? 15 : big ? w * T * 0.5 : Math.max(9, w * T * 0.42)) * s;
+      const ry = (tree ? 5 : big ? 9 : 5) * s;
+      if (big && this.terAt(o.x, o.y + 1) === 'grass') {
+        ctx.fillStyle = 'rgba(70,52,30,0.22)';
+        ctx.beginPath(); ctx.ellipse(x - 3, y + 4, rx * 1.12, ry + 7, 0, 0, 7); ctx.fill();
+      }
+      ctx.fillStyle = 'rgba(0,0,0,0.26)';
+      ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = 'rgba(0,0,0,0.14)';
+      ctx.beginPath(); ctx.ellipse(x + 2, y + 1, rx * 0.65, ry * 0.6, 0, 0, 7); ctx.fill();
+    }
   }
   blit(ctx, ter, corners, px, py, i, j) {
     const [set, role] = DRAW[ter];

@@ -19,6 +19,7 @@ function noise2(seed) {
 }
 
 const DECOR = 'TPBWRGLlDrUM';
+const WALLS = new Set(['wall', 'wallp', 'wallw', 'wallv', 'wallve', 'fence', 'rampart']);
 const range = (a, b) => Array.from({ length: b - a }, (_, i) => a + i); // U plum, M maple
 
 class B {
@@ -82,8 +83,13 @@ class B {
     return this;
   }
   o(name, x, y, extra = {}) {
-    this.objects.push({ o: name, x, y, ...extra });
     const d = OBJDEF[name] || { w: 1, h: 1 };
+    // a gateway set into a wall replaces the wall pieces it stands on (they would show through it)
+    if (d.gap) {
+      const w = extra.w || d.w, x0 = x - Math.floor((w - 1) / 2);
+      this.objects = this.objects.filter((q) => !(WALLS.has(q.o) && q.x >= x0 && q.x < x0 + w && q.y <= y && q.y > y - d.h));
+    }
+    this.objects.push({ o: name, x, y, ...extra });
     const fw = extra.w || d.w, fh = d.h;
     if (name !== 'bridge' && !d.floor) this._clear(x - Math.floor((fw - 1) / 2), y - fh + 1, fw, fh + 1);
     return this;
@@ -199,7 +205,7 @@ function world() {
   b.o('shop', W.x - 5, W.y, { pass: true, scale: 0.75 }).o('teahouse', W.x + 5, W.y, { pass: true, scale: 0.75 });
   b.o('house2', W.x - 4, W.y - 3, { pass: true, scale: 0.7 }).o('house2', W.x + 4, W.y - 3, { pass: true, scale: 0.7 });
   b.o('pagoda', 114, 58, { pass: true, scale: 0.8 }).o('lotus', 103, 64).o('lotus', 106, 65);
-  b.o('shrine', 61, 64).o('shrine', 98, 46).o('notice', 59, 55);
+  b.o('shrine', 62, 64).o('shrine', 98, 46).o('notice', 59, 55);
   for (const [id, p] of Object.entries(PLACES)) {
     b.o(p.icon, p.x, p.y, { place: id, hidden: id === 'wuxiang', pass: false });
     b.spot(id, p.x, p.y + 1);
@@ -214,6 +220,7 @@ function xipeng() {
   const b = new B(60, 44, 11);
   b.border('^', 2, 3);
   b.scatter('TTB', 0.16, [0, 0, 60, 6]).scatter('BTU', 0.14, [0, 0, 8, 44]).scatter('TTM', 0.12, [54, 0, 6, 44]);
+  b.rect(12, 39, 41, 2, '.');                                     // open ground for the garden fences
   b.path([[9, 0], [10, 14], [8, 26], [10, 44]], '~', 2, 1);       // the stream
   b.rect(22, 10, 17, 6, '=');                                     // the square
   b.rect(29, 16, 3, 28, ',');                                     // main road south
@@ -229,7 +236,7 @@ function xipeng() {
   b.o('well', 34, 25).o('notice', 27, 24).row('lantern', [28, 32], 18).row('lantern', [28, 32], 26).row('peach', [13, 49], 24);
   // kitchen gardens behind fences, south
   for (const x of [15, 19, 23, 37, 41, 45, 49]) { b.o('garden', x, 35); b.o('garden', x, 39); }
-  b.wallH(13, 26, 32, 'fence').wallH(34, 51, 32, 'fence').wallH(13, 27, 41, 'fence').wallH(33, 51, 41, 'fence');
+  b.wallH(13, 26, 32, 'fence').wallH(34, 51, 32, 'fence').wallH(13, 27, 40, 'fence').wallH(33, 51, 40, 'fence');
   b.row('maple', [53, 55], 36).row('bamboo', [53, 55], 40);
   b.spot('stage', 30, 12).spot('dx', 30, 11).spot('start', 30, 34).spot('xianbo', 27, 12).spot('kid', 24, 25).spot('aunt', 19, 23)
     .spot('man', 41, 23);
@@ -256,7 +263,7 @@ function dukou() {
   b.o('drumtower', 31, 12).o('paifang', 31, 45).row('lion', [28, 34], 46);
   // NW: inn and teahouse on the long street, homes on the lane behind
   b.o('inn', 13, 22).o('teahouse', 20, 22).o('notice', 26, 22).row('lantern', [10, 16, 24], 23);
-  b.o('house2', 11, 14).o('house2', 15, 14).o('farmhouse', 20, 14).o('house2', 25, 14).o('laundry', 18, 13).row('flowerpot', [13, 23], 14);
+  b.o('house2', 11, 14).o('house2', 15, 14).o('farmhouse', 20, 14).o('house2', 25, 14).o('laundry', 29, 13).row('flowerpot', [13, 23], 14);
   b.row('plum', [10, 27], 9).o('well', 22, 10);
   // NE: the magistrate's mansion behind its own wall
   b.wallH(37, 57, 21).o('gate', 47, 21).col('wallv', 37, range(7, 21)).col('wallv', 57, range(7, 21));
@@ -354,6 +361,10 @@ function moyu() {
   b.path([[16, 23], [16, 16], [10, 12], [16, 7]], '%', 3);
   b.clear(13, 4, 7, 20, '%');
   b.o('demongate', 16, 5).o('grave', 10, 15).o('grave', 22, 15).o('deadtree', 6, 8).o('deadtree', 25, 9);
+  // the approach to the gate: old steles and braziers line the way, so the open ground leads somewhere
+  const r = b.raw();
+  for (const y of [16, 22, 28, 34]) r.o('stele', 28, y).o('stele', 37, y);
+  for (const y of [19, 31]) r.o('campfire', 28, y).o('campfire', 37, y);
   b.spot('start', 16, 21).spot('f1', 16, 17).spot('f2', 12, 12).spot('boss', 16, 8).spot('yys', 20, 19).spot('yxc', 11, 20);
   b.exit(14, 23, 5, 1, 'world', PLACES.moyu.x, PLACES.moyu.y + 1);
   return b.done({ name: '魔域・鬼王之境', music: 'moyu', field: 'cursed', dark: 0.12 });
@@ -515,7 +526,7 @@ function kuilei() {
   b.ellipse(23, 15, 3, 2, '%');
   b.scatter('Dr', 0.06, null, '%');
   b.clear(13, 8, 5, 16, '%').clear(10, 3, 11, 4, '_');
-  b.o('grave', 7, 17).o('deadtree', 5, 9).o('deadtree', 23, 8).o('crates', 19, 12).o('cart', 11, 13);
+  b.o('grave', 7, 17).o('deadtree', 5, 9).o('deadtree', 23, 8).o('crates', 17, 13).o('cart', 12, 12);
   const r = b.raw();
   r.o('house2', 23, 5).o('smithy', 38, 5).o('rack', 25, 13).o('rack', 36, 13).o('lantern', 26, 8).o('lantern', 35, 8).o('wallv', 19, 4).o('wallv', 42, 4);
   b.spot('start', 15, 21).spot('f1', 15, 17).spot('f2', 7, 12).spot('boss', 15, 11).spot('boss2', 15, 5).spot('chest', 23, 15);
