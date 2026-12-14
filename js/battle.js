@@ -421,6 +421,16 @@ export class Battle {
       sfx(s.ult ? 'ult' : 'skill');
     }
     const len = await this.play(u, s.basic ? (Math.random() < 0.5 || !resolveAnim(u.key, 'attack2', 'e') ? 'attack' : 'attack2') : s.anim);
+    // close moves step in toward the target and back (a puppeteer's lunge); ranged moves rock back a little
+    {
+      const h0 = this.affected(u, s, area)[0];
+      const tx = h0 ? h0.px : center.x, ty = h0 ? h0.py : center.y;
+      const d = Math.hypot(tx - u.px, ty - u.py) || 1;
+      const close = s.shape !== 'self' && s.shape !== 'heal' && d <= T * 1.5;
+      const far = s.shape !== 'self' && s.shape !== 'heal' && !close;
+      if (close || far) { const m = close ? 12 : -4; u.lunge = { t: 0, dur: len * 0.9, dx: (tx - u.px) / d * m, dy: (ty - u.py) / d * m * 0.6 }; }
+      if (s.shape === 'self' || s.ult) this.fx.sprite('impact', u.px, u.py - 20, { color: s.color, scale: 0.5, add: true });
+    }
     await wait(len * 1000 * 0.5);
     const hits = this.affected(u, s, area);
     const from = { x: u.px, y: u.py };
@@ -447,6 +457,7 @@ export class Battle {
     } else {
       sfx(s.basic ? 'hit' : 'hit2');
       for (const h of hits) await this.damage(u, h, s, isFollow);
+      if (hits.length) { this.stop = s.ult ? 0.12 : 0.06; await wait(s.ult ? 120 : 60); }
     }
     await wait(Math.max(150, len * 1000 * 0.5));
     u.anim = 'idle';
@@ -468,7 +479,11 @@ export class Battle {
     d = Math.max(1, Math.round(d * (0.92 + Math.random() * 0.16)));
     if (window.__god) d = t.side === 'ally' ? 1 : d * 5; // tests
     t.hp = Math.max(0, t.hp - d);
-    this.fx.hit(t.px, t.py, s.color || '#fff');
+    this.fx.hit(t.px, t.py, s.color || '#fff', crit);
+    // the struck puppet flashes white and is knocked back a step's worth, then settles
+    t.flash = crit ? 0.16 : 0.1;
+    { const dx = Math.sign(t.px - u.px) || t.face * -1; t.knock = { t: 0, dur: 0.28, dx: dx * (crit || s.ult ? 7 : 4) }; }
+    if (crit || s.ult) this.fx.shake = Math.max(this.fx.shake, crit ? 5 : 8);
     this.fx.num(t.px, t.py, d, crit ? '#ffd040' : (t.side === 'ally' ? '#ff8080' : '#fff'), crit || s.ult);
     if (tag) this.fx.num(t.px, t.py - 16, tag, '#ffb060');
     if (s.stun && Math.random() < s.stun && t.hp > 0 && !t.boss) { t.stun = 1; this.fx.num(t.px, t.py - 30, '封穴', '#c8a0ff'); }
@@ -479,6 +494,7 @@ export class Battle {
     }
     if (t.hp <= 0) {
       t.alive = false; t.anim = 'death'; t.animT = 0; t.dead = 0.001;
+      this.fx.down(t.px, t.py);
       sfx('down');
       if (this.opts.onDown) await this.opts.onDown(this, t);
     } else { t.anim = 'hurt'; t.animT = 0; setTimeout(() => { if (t.alive && t.anim === 'hurt') t.anim = 'idle'; }, 450); }
@@ -573,8 +589,14 @@ export class Battle {
   // ---------- drawing ----------
   update(dt) {
     this.time += dt;
+    // hit-stop: everyone holds their pose for a beat when a blow lands
+    if (this.stop > 0) { this.stop -= dt; this.fx.update(dt * 0.25); return; }
     this.fx.update(dt);
-    for (const u of this.units) { u.animT += dt; if (u.dead) u.dead += dt; }
+    for (const u of this.units) {
+      u.animT += dt; if (u.dead) u.dead += dt;
+      if (u.flash > 0) u.flash -= dt;
+      for (const k of ['lunge', 'knock']) { const m = u[k]; if (m && (m.t += dt) >= m.dur) u[k] = null; }
+    }
   }
   camera(cw, ch) {
     const vw = (GW + 2) * T, vh = (GH + 2.6) * T;
@@ -628,7 +650,10 @@ export class Battle {
       ctx.beginPath(); ctx.ellipse(u.px, u.py - 1, 11, 4, 0, 0, 7); ctx.fill();
       const dir = u.face > 0 ? 'e' : 'w';
       const alpha = u.dead ? Math.max(0, 1 - (u.dead - 0.8) / 0.8) : 1;
-      drawChar(ctx, u.key, u.anim, dir, u.px, u.py, { t: u.animT + (u.anim === 'idle' ? (u.x * 0.13) : 0), tint: u.tint, alpha, scale: u.boss ? 1.15 : 1, loop: u.anim === 'idle' || u.anim === 'walk' || u.anim === 'victory' });
+      let ox = 0, oy = 0;
+      if (u.lunge) { const k = Math.sin(Math.PI * Math.min(1, u.lunge.t / u.lunge.dur)); ox += u.lunge.dx * k; oy += u.lunge.dy * k; }
+      if (u.knock) { const k = 1 - u.knock.t / u.knock.dur; ox += u.knock.dx * k * k; }
+      drawChar(ctx, u.key, u.anim, dir, u.px + ox, u.py + oy, { t: u.animT + (u.anim === 'idle' ? (u.x * 0.13) : 0), tint: u.flash > 0 ? 'rgba(255,255,255,0.85)' : u.tint, alpha, scale: u.boss ? 1.15 : 1, loop: u.anim === 'idle' || u.anim === 'walk' || u.anim === 'victory' });
       if (u.alive) {
         const w = 26, x = u.px - w / 2, y = u.py + 2;
         ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(x - 1, y - 1, w + 2, 5);

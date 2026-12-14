@@ -6,6 +6,7 @@ import { Explore } from './explore.js';
 import { Battle } from './battle.js';
 import { preloadTiles, T } from './tilemap.js';
 import { loadAll, OBJ, objUrl, charUrl, img } from './assets.js';
+import { VFX_URLS } from './fx.js';
 import { CHARS } from './data_chars.js';
 import { skillsOf, expNeed, charName, statsAt } from './units.js';
 import { UI, say, choose, panel, toast, fade, el, esc, hud, setHeroName, wait, banner, busy } from './ui.js';
@@ -396,7 +397,7 @@ async function newStart() {
 // ---------------- boot ----------------
 async function boot() {
   document.fonts && document.fonts.load('16px GenWan').catch(() => {});
-  await Promise.all([preloadTiles(), loadAll(OBJ.map(objUrl)), loadAll(['hero', 'xianbo', 'duanxian'].filter((k) => CHARS[k]).map(charUrl))]);
+  await Promise.all([preloadTiles(), loadAll(OBJ.map(objUrl)), loadAll(VFX_URLS), loadAll(['hero', 'xianbo', 'duanxian'].filter((k) => CHARS[k]).map(charUrl))]);
   // a slow pan over the world map behind the title
   const ex = new Explore('world', MAPS().world, game);
   ex.p.px = 30 * T; ex.p.py = 24 * T;

@@ -21,6 +21,10 @@ Every sprite, tile and building was generated with [PixelLab](https://pixellab.a
 forest highlands, cursed ground, wooden floor) and 57 map objects (the puppet stage, houses, shops, inn, teahouse, tavern, forge, palace, drum tower, temple, pagoda, gates, moon gate, stone bridges,
 courtyard walls, fences, boats, trees, props; the wall pieces were cut from a generated wall and tidied by hand). None of it is official art.
 
+The battle effects (sword arcs, qi orbs, 劍氣 crescents, bursts, strikes from above, buff pillars, healing, cross cuts,
+hit sparks, critical hits, stage smoke; `assets/vfx/`) were built with PixelLab's VFX workbench in grey and are tinted in
+the game with each move's colour. `tools/build_vfx.py` packs them.
+
 ## Music
 
 An original score made for this game with PixelLab's music generator (<https://pixellab.ai>), from written descriptions of
