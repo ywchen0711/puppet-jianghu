@@ -1,5 +1,5 @@
 // DOM user interface: dialogue, choices, menus, toasts, move cards.
-import { portrait, sheetOf } from './sprite.js';
+import { portrait, sheetOf, PAINTED, paintedPortrait } from './sprite.js';
 import { CHARS } from './data_chars.js';
 
 const root = () => document.getElementById('ui');
@@ -42,9 +42,10 @@ export function say(who, text, opts = {}) {
     const name = key ? (who === 'hero' ? heroName() : CHARS[key].name) : (who || '');
     const box = el('div', 'dlg' + (key ? '' : ' noface') + (opts.narr ? ' narr' : ''));
     if (key) {
-      const cv = el('canvas', 'face');
-      cv.width = 96; cv.height = 96;
-      portrait(cv, key, { tint: opts.tint });
+      const painted = PAINTED.has(key) && !opts.tint;
+      const cv = el('canvas', 'face' + (painted ? ' painted' : ''));
+      cv.width = painted ? 128 : 96; cv.height = cv.width;
+      if (painted) paintedPortrait(cv, key); else portrait(cv, key, { tint: opts.tint });
       box.appendChild(cv);
     }
     const body = el('div', 'dbody');

@@ -23,7 +23,8 @@ courtyard walls, fences, boats, trees, props; the wall pieces were cut from a ge
 
 The battle effects (sword arcs, qi orbs, 劍氣 crescents, bursts, strikes from above, buff pillars, healing, cross cuts,
 hit sparks, critical hits, stage smoke; `assets/vfx/`) were built with PixelLab's VFX workbench in grey and are tinted in
-the game with each move's colour. `tools/build_vfx.py` packs them.
+the game with each move's colour. `tools/build_vfx.py` packs them. 素還真's dialogue portrait (`assets/portraits/`) was drawn by PixelLab's
+character-to-portrait tool from his sprite.
 
 ## Music
 

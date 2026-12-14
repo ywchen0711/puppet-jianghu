@@ -110,6 +110,19 @@ export function drawChar(ctx, key, anim, dir, x, y, opts = {}) {
   ctx.restore();
 }
 
+// painted bust portraits (assets/portraits, PixelLab character_to_portrait from the sprite) for dialogue;
+// everyone else's dialogue face is cut from their sprite below
+export const PAINTED = new Set(['p_suhuanzhen']);
+export async function paintedPortrait(canvas, key) {
+  const e = img(`assets/portraits/${key}.png`);
+  await e.p;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (!e.ready) return portrait(canvas, key);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(e.im, 0, 0, canvas.width, canvas.height);
+}
+
 // a portrait: the idle frame's head and shoulders, drawn into a canvas element
 export async function portrait(canvas, key, opts = {}) {
   const s = sheetOf(key);

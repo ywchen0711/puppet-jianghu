@@ -20,6 +20,7 @@ body.inhub .hmenu { top: 48px; }
 /* dialogue */
 .dlg { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); width: min(860px, 96vw); min-height: 118px; display: flex; gap: 14px; padding: 14px 18px 18px; background: var(--bg); border: 2px solid var(--line); box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.5), inset 0 0 30px rgba(120, 60, 20, 0.25); border-radius: 4px; cursor: pointer; }
 .dlg .face { width: 96px; height: 96px; flex: none; image-rendering: pixelated; background: radial-gradient(circle at 50% 40%, #4a3220, #1a1008); border: 1px solid var(--line); }
+.dlg .face.painted { width: 128px; height: 128px; }
 .dlg .dbody { flex: 1; }
 .dlg .dname { color: var(--gold); font-weight: 700; font-size: 18px; margin-bottom: 6px; letter-spacing: 1px; }
 .dlg .dname small { color: #b9a37a; font-weight: 400; font-size: 13px; margin-left: 10px; }
@@ -108,6 +109,7 @@ body.inhub .hmenu { top: 48px; }
 @media (max-width: 700px) {
   .dlg { min-height: 96px; padding: 10px; }
   .dlg .face { width: 64px; height: 64px; }
+  .dlg .face.painted { width: 64px; height: 64px; }
   .dlg .dtext { font-size: 15px; }
   .mcard .mname { font-size: 28px; }
   .banner .bt { font-size: 32px; }
